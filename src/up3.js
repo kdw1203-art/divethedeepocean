@@ -162,7 +162,7 @@ V.updates=function(){setTitle('업데이트 소식');var U=[['2026-11-12','후�
   return '<div class="vh"><div><h1>업데이트 소식</h1><p>바뀐 것들</p></div></div><div class="panel"><div class="list">'+U.map(function(u){return item({t:u[1],s:u[0]});}).join('')+'</div></div>'+foot();};
 var _foot=foot;foot=function(){return _foot().replace('<a href="#credits">사진·데이터 출처</a>','<a href="#credits">사진·데이터 출처</a> · <a href="#updates">업데이트 소식</a> · <a href="#security">보안 제보</a>');};
 V.security=function(){setTitle('보안 제보');return '<div class="vh"><div><h1>보안 문제 제보</h1><p>취약점을 발견하셨다면 알려 주세요</p></div></div><form class="panel form" id="secForm" novalidate><label for="sc_c">연락처 (이메일)<input id="sc_c" type="email" inputmode="email" maxlength="200"></label><label for="sc_b" style="grid-column:1/-1">내용<textarea id="sc_b" rows="5" maxlength="1000" placeholder="어디서, 어떻게 재현되는지"></textarea></label><div style="grid-column:1/-1"><button class="btn btn-pri" type="submit">보내기</button></div><p class="small" id="scMsg" role="status" style="grid-column:1/-1;margin:0">운영자만 볼 수 있어요. 다른 이용자의 데이터에 접근해 확인하는 행동은 하지 말아 주세요.</p></form>'+foot();};
-var _priv=V.privacy;V.privacy=function(){return _priv().replace('<h2>7. 책임자</h2>','<h2>7. 쿠키와 기기 저장</h2><p>광고·추적 쿠키는 쓰지 않아요. 로그인 유지, 다크모드, 저장한 포인트, 작성 중인 글은 브라우저 저장공간(localStorage)에 보관해요. 브라우저 설정에서 언제든 지울 수 있어요.</p><h2>8. 책임자</h2>');};
+/* 개인정보 처리방침은 up140.js 한 곳에서 그려요 */
 
 /* ---------- 이벤트 ---------- */
 var _after2=after;after=function(){_after2();bind3();if(cur()==='log'||cur()==='life')syncSeenFromLogs();};

@@ -26,14 +26,7 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-agre
   BE.sb.rpc('agree_terms',{v:TERMS_V}).then(function(r){if(r.error){toast('저장하지 못했어요: '+r.error.message);t.disabled=false;return;}state.me.terms_version=TERMS_V;toast('동의를 기록했어요');rerender();});});
 
 /* 26 개인정보 처리방침: 국외 이전·외부 자료 호출·동의 기록 */
-var _priv13=V.privacy;V.privacy=function(){var h=_priv13(),c=COMPANY;
-  var add='<h2>국외 이전</h2>'+tbl(['받는 곳','나라','옮기는 정보','목적','보관 기간'],[['Vercel Inc.','미국','접속 기록(IP 주소, 브라우저 정보, 요청 시각)','웹사이트 전송·보안','최대 30일 (Vercel 정책)'],['Supabase Inc.','대한민국(서울 리전) 저장, 운영 지원은 미국','회원 정보와 올린 자료 전체','회원 인증, 데이터 저장','탈퇴 때까지']])+
-    '<p>서비스를 쓰면 접속할 때마다 네트워크로 옮겨져요. 국외 이전을 원하지 않으면 가입하지 않거나 탈퇴할 수 있지만, 그 경우 서비스를 쓸 수 없어요.</p>'+
-    '<h2>외부 자료 호출</h2><p>바다 예보(Open-Meteo)와 생물 관찰 기록(iNaturalist)은 우리 서버를 거쳐 받아 와요. 이때 보내는 것은 다이빙 포인트의 좌표뿐이고 회원 정보는 보내지 않아요.</p>'+
-    '<h2>동의 기록</h2><p>어느 버전의 약관에 언제 동의했는지 기록해요. 현재 버전은 '+TERMS_V+'예요.</p>'+
-    '<h2>1:1 문의</h2><p>문의할 때 적은 이메일과 내용은 답변과 분쟁 대응을 위해 3년 동안 보관한 뒤 지워요.</p>';
-  if(c&&c.privacy)h=h.replace('개인정보 보호책임자 정보는 사업자 등록 정보와 함께 곧 적어 둘게요.',esc(c.privacy));
-  h=h.replace(/<h2>(\d+)\. 책임자<\/h2>/,function(m){return add+m;});return h;};/* 책임자 번호가 8로 바뀌어 국외 이전 등 조항이 빠지던 것 수정 */
+/* 개인정보 처리방침은 up140.js 한 곳에서 그려요 */
 var _terms13=V.terms;V.terms=function(){var h=_terms13(),c=COMPANY;var who=c&&c.name?esc(c.name)+' (대표 '+esc(c.ceo||'')+', 사업자등록번호 '+esc(c.bizno||'')+(c.addr?', '+esc(c.addr):'')+(c.email?', '+esc(c.email):'')+')':'운영자 사업자 정보는 출시 전에 이곳과 화면 하단에 적어요.';
   var k=h.lastIndexOf('</div><div class="foot">');var add='<h2>운영자와 중개자 고지</h2><p>이 서비스의 운영자는 '+who+'예요. 리조트·강사·정비점의 상품과 서비스는 각 업체가 판매하고 책임지며, Dive the deep ocean은 예약과 연락을 이어 주는 통신판매중개자예요. 업체와 이용자 사이의 계약 당사자가 아니에요.</p><p class="small">약관 버전 '+TERMS_V+'</p>';
   return k<0?h:h.slice(0,k)+add+h.slice(k);};
