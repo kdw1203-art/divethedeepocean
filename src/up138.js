@@ -158,6 +158,42 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-mw13
       '<button type="button" class="btn btn-line" data-report="meetup" data-rid="'+id2+'" style="width:100%;margin-bottom:10px">'+L138('이 모임 신고','Report this meetup')+'</button>'+
       P.map(function(x){return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line)"><b>'+esc(x[1])+'</b><span style="display:flex;gap:6px"><button type="button" class="chip" data-report="user" data-rid="'+esc(x[0])+'">'+L138('신고','Report')+'</button>'+(typeof blockBtn==='function'?blockBtn(x[0],x[1]):'')+'</span></div>';}).join(''));
     [].forEach.call(document.querySelectorAll('.sheet [data-report]'),function(x){x.onclick=function(){report(x.dataset.report,x.dataset.rid);};});}});
-var _after138mt=after;after=function(){_after138mt();if(cur()==='meet'){setTimeout(mtAct138,400);setTimeout(mtAct138,1500);}};
+var _after138mt=after;after=function(){_after138mt();if(cur()==="meet"){mtAct138();}};
 /* 25) 포인트 후기도 신고할 수 있게 (내 후기 빼고) */
 (function(){var _s=V.spot;V.spot=function(){var h=_s.apply(this,arguments);var R=state.rv&&state.rv[state.sel],me=BE.user&&BE.user.id;if(R&&R.length&&me)R.forEach(function(r){if(r.owner===me)return;var k='<span style="white-space:pre-wrap">'+esc(r.body)+'</span>';var i=h.indexOf(k);if(i<0)return;var j=h.indexOf('</div>',i);if(j<0)return;h=h.slice(0,j)+'<span><button class="chip" type="button" data-report="review" data-rid="'+r.id+'" style="min-height:28px;height:28px;font-size:12px">'+L138('신고','Report')+'</button></span>'+h.slice(j);});return h;};})();
+
+/* ===== 운영 ===== */
+/* 27) 광고 성과 리포트: 광고 통계 창에 주 단위 요약 (노출 · 클릭 · 클릭률 · 업체 페이지 방문 · 예약 문의) */
+if(typeof adStatSheet==='function'){var _ast138=adStatSheet;adStatSheet=function(id){_ast138.apply(this,arguments);var a=(state.myAds||[]).filter(function(x){return x.id===id;})[0];if(!a)return;
+  var since=new Date(Date.now()-27*864e5).toISOString().slice(0,10),biz=a.business_id;
+  Promise.all([BE.sb.from('ad_daily').select('day,imp,clk,imp_b,clk_b').eq('ad_id',id).gte('day',since),biz?BE.sb.from('biz_views').select('day,n').eq('business_id',biz).gte('day',since):Promise.resolve({data:[]}),biz?BE.sb.from('bookings').select('created_at').eq('business_id',biz).gte('created_at',since):Promise.resolve({data:[]})]).then(function(R){
+    var W=[0,1,2,3].map(function(){return {i:0,c:0,v:0,b:0};}),wk=function(d){var k=Math.floor((Date.now()-new Date(String(d).slice(0,10)+'T12:00:00').getTime())/(7*864e5));return Math.max(0,Math.min(3,k));};
+    (R[0].data||[]).forEach(function(x){var w=W[wk(x.day)];w.i+=(x.imp||0)+(x.imp_b||0);w.c+=(x.clk||0)+(x.clk_b||0);});(R[1].data||[]).forEach(function(x){W[wk(x.day)].v+=x.n||0;});(R[2].data||[]).forEach(function(x){W[wk(x.created_at)].b++;});
+    var box=document.getElementById('adStB');if(!box||box.querySelector('.adw138'))return;var lab=[L138('이번 주','This week'),L138('지난주','Last week'),L138('2주 전','2 weeks ago'),L138('3주 전','3 weeks ago')];
+    var t='<div class="adw138"><h3 style="margin:14px 0 6px;font-size:15px">'+L138('주 단위 요약','Weekly summary')+'</h3><div style="overflow-x:auto"><table><tr><th></th><th>'+L138('노출','Views')+'</th><th>'+L138('클릭','Clicks')+'</th><th>'+L138('클릭률','CTR')+'</th>'+(biz?'<th>'+L138('업체 방문','Page visits')+'</th><th>'+L138('예약 문의','Inquiries')+'</th>':'')+'</tr>'+
+      W.map(function(w,i){return '<tr><td>'+lab[i]+'</td><td>'+w.i.toLocaleString()+'</td><td>'+w.c.toLocaleString()+'</td><td>'+(w.i?(w.c/w.i*100).toFixed(1)+'%':'—')+'</td>'+(biz?'<td>'+w.v.toLocaleString()+'</td><td>'+w.b+'</td>':'')+'</tr>';}).join('')+'</table></div><p class="small" style="margin:6px 0 0">'+L138('같은 사람에게는 하루 8번까지만 보여줘요.','Each person sees an ad at most 8 times a day.')+'</p></div>';
+    box.insertAdjacentHTML('beforeend',t);});};}
+
+/* 30) 이용 통계: 화면별 방문 수만 날짜별로 셈 (누가 봤는지는 남기지 않음) · 관리자 화면에서 확인 */
+var PV138={last:null,entry:false,cnt:0};
+function pv138(kind,route){if(!BE.on||!BE.sb)return;route=String(route||'').toLowerCase().replace(/[^a-z0-9_]/g,'_').slice(0,24);if(!route)return;
+  if(kind==='exit'){try{var u=BE.sb.supabaseUrl||BE.sb.restUrl,k=BE.sb.supabaseKey;if(u&&k){fetch(String(u).replace(/\/rest\/v1\/?$/,'')+'/rest/v1/rpc/pv_hit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:k,Authorization:'Bearer '+k},body:JSON.stringify({p_route:route,p_kind:'exit'})}).catch(function(){});}}catch(e){}return;}
+  BE.sb.rpc('pv_hit',{p_route:route,p_kind:kind}).then(function(){},function(){});}
+var _after138pv=after;after=function(){_after138pv();var c=cur();if(!c||c===PV138.last)return;if(/bot|crawl|spider|lighthouse/i.test(navigator.userAgent))return;PV138.last=c;
+  if(!PV138.entry){PV138.entry=true;try{if(!sessionStorage.getItem('dtdo.pv138')){sessionStorage.setItem('dtdo.pv138','1');pv138('entry',c);}}catch(e){}}if(++PV138.cnt>200)return;pv138('view',c);};
+window.addEventListener('pagehide',function(){if(PV138.last&&!PV138.out){PV138.out=1;pv138('exit',PV138.last);}});
+function pvAdmin138(){if(cur()!=='admin'||!state.me||!state.me.admin||document.getElementById('pvBox138'))return;var anchor=document.querySelector('#main [data-atab="data"]');if(!anchor)return;
+  var d=document.createElement('div');d.className='panel';d.id='pvBox138';d.dataset.atab='data';d.style.display=anchor.style.display;d.innerHTML='<h2>이용 통계 <span class="small">최근 14일 · 화면별 방문 수만 셈</span></h2><p class="small">불러오는 중이에요.</p>';anchor.parentElement.insertBefore(d,anchor);
+  var since=new Date(Date.now()-13*864e5).toISOString().slice(0,10);
+  BE.sb.from('page_daily').select('day,route,views,entries,exits').gte('day',since).order('day').then(function(r){if(r.error){d.querySelector('p').textContent='불러오지 못했어요.';return;}var L=r.data||[];
+    var byDay={},byR={};L.forEach(function(x){byDay[x.day]=(byDay[x.day]||0)+x.views;var o=byR[x.route]=byR[x.route]||{v:0,e:0,x:0};o.v+=x.views;o.e+=x.entries;o.x+=x.exits;});
+    var days=[];for(var i=13;i>=0;i--){var k=new Date(Date.now()-i*864e5+9*3600e3).toISOString().slice(0,10);days.push([k,byDay[k]||0]);}var mx=Math.max.apply(null,days.map(function(x){return x[1];}))||1,tot=days.reduce(function(s,x){return s+x[1];},0);
+    var R=Object.keys(byR).map(function(k){return [k,byR[k]];}).sort(function(a,b){return b[1].v-a[1].v;}).slice(0,15);
+    d.innerHTML='<h2>이용 통계 <span class="small">최근 14일 · 화면별 방문 수만 셈 · 합계 '+tot.toLocaleString()+'회</span></h2>'+
+      '<div class="pvb138">'+days.map(function(x){return '<div title="'+x[0]+' · '+x[1]+'회"><i style="height:'+Math.max(2,Math.round(x[1]/mx*80))+'px"></i><span>'+x[0].slice(8)+'</span></div>';}).join('')+'</div>'+
+      (R.length?'<div style="overflow-x:auto"><table style="min-width:420px"><tr><th>화면</th><th>방문</th><th>들어온 곳</th><th>나간 곳</th><th>나간 비율</th></tr>'+R.map(function(x){var o=x[1];return '<tr><td>'+esc(x[0])+'</td><td>'+o.v.toLocaleString()+'</td><td>'+o.e+'</td><td>'+o.x+'</td><td>'+(o.v?Math.round(o.x/o.v*100)+'%':'—')+'</td></tr>';}).join('')+'</table></div><p class="small" style="margin:6px 0 0">나간 비율이 높은 화면부터 손보면 좋아요. 기록은 90일 지나면 지워져요.</p>':'<p class="small">아직 모인 기록이 없어요. 오늘부터 쌓여요.</p>');});}
+var _after138pa=after;after=function(){_after138pa();if(cur()==='admin'){setTimeout(pvAdmin138,1000);setTimeout(pvAdmin138,2500);}};
+(function(){var st=document.createElement('style');st.textContent='.pvb138{display:flex;align-items:flex-end;gap:4px;height:104px;margin:6px 0 12px}.pvb138 div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}.pvb138 i{display:block;width:100%;max-width:22px;border-radius:4px 4px 0 0;background:var(--sea,#1a86c7)}.pvb138 span{font-size:10px;color:var(--sub)}';document.head.appendChild(st);})();
+
+/* 모임 화면: 관심 · 신고 버튼은 '달력에 추가' 버튼이 붙는 그 순간에 같이 붙여서 줄이 늦게 늘어나며 아래가 밀리지 않게 */
+(function(){var m=document.getElementById('main');if(!m||!window.MutationObserver)return;new MutationObserver(function(){if(cur()==='meet'&&!m.querySelector('.mw138'))mtAct138();}).observe(m,{childList:true,subtree:true});})();
