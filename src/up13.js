@@ -33,7 +33,7 @@ var _priv13=V.privacy;V.privacy=function(){var h=_priv13(),c=COMPANY;
     '<h2>동의 기록</h2><p>어느 버전의 약관에 언제 동의했는지 기록해요. 현재 버전은 '+TERMS_V+'예요.</p>'+
     '<h2>1:1 문의</h2><p>문의할 때 적은 이메일과 내용은 답변과 분쟁 대응을 위해 3년 동안 보관한 뒤 지워요.</p>';
   if(c&&c.privacy)h=h.replace('개인정보 보호책임자 정보는 사업자 등록 정보와 함께 곧 적어 둘게요.',esc(c.privacy));
-  h=h.replace('<h2>7. 책임자</h2>',add+'<h2>7. 책임자</h2>');return h;};
+  h=h.replace(/<h2>(\d+)\. 책임자<\/h2>/,function(m){return add+m;});return h;};/* 책임자 번호가 8로 바뀌어 국외 이전 등 조항이 빠지던 것 수정 */
 var _terms13=V.terms;V.terms=function(){var h=_terms13(),c=COMPANY;var who=c&&c.name?esc(c.name)+' (대표 '+esc(c.ceo||'')+', 사업자등록번호 '+esc(c.bizno||'')+(c.addr?', '+esc(c.addr):'')+(c.email?', '+esc(c.email):'')+')':'운영자 사업자 정보는 출시 전에 이곳과 화면 하단에 적어요.';
   var k=h.lastIndexOf('</div><div class="foot">');var add='<h2>운영자와 중개자 고지</h2><p>이 서비스의 운영자는 '+who+'예요. 리조트·강사·정비점의 상품과 서비스는 각 업체가 판매하고 책임지며, Dive the deep ocean은 예약과 연락을 이어 주는 통신판매중개자예요. 업체와 이용자 사이의 계약 당사자가 아니에요.</p><p class="small">약관 버전 '+TERMS_V+'</p>';
   return k<0?h:h.slice(0,k)+add+h.slice(k);};
