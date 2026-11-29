@@ -2,7 +2,7 @@
 var DEX=null,DEXR={anilao:'필리핀 아닐라오',cebu:'필리핀 세부',bohol:'필리핀 보홀',raja:'인니 라자암팟',bali:'인니 발리',komodo:'인니 코모도',okinawa:'일본 오키나와',jeju:'제주',korea_e:'동해',redsea:'홍해',maldives:'몰디브',similan:'태국 시밀란',sipadan:'말레이시아 시파단',gbr:'호주 GBR',saipan:'사이판',palau:'팔라우',hawaii:'하와이'};
 var DEXG=[['','전체'],['fish','물고기'],['shark','상어·가오리'],['turtle','바다거북'],['whale','고래·돌고래'],['ceph','문어·오징어'],['nudi','갯민숭달팽이'],['crust','새우·게'],['echi','불가사리·성게'],['coral','산호·말미잘'],['jelly','해파리']];
 function dexLoad(){if(DEX||dexLoad.b)return;dexLoad.b=1;fetch('/assets/media/dex.json').then(function(r){return r.ok?r.json():[];}).then(function(d){DEX=d||[];dexPaint();}).catch(function(){DEX=[];});}
-function dexName(x){return x.ko||x.en||x.sci;}
+function dexName(x){return (LANG==='en'?(x.en||x.ko):(x.ko||x.en))||x.sci;}
 function dexList(){var g=state.dexG||'',r=state.dexR||'',q=(state.dexQ||'').trim().toLowerCase();return (DEX||[]).filter(function(x){if(g&&x.g!==g)return false;if(r&&(x.r||[]).indexOf(r)<0)return false;if(q){var h=[x.ko,x.en,x.sci,x.gk].join(' ').toLowerCase();if(h.indexOf(q)<0)return false;}return true;});}
 function dexHtml(){var L=dexList(),n=state.dexN||24;
   return '<div class="dexh"><h2>사진 도감 <span class="small">'+(DEX||[]).length+'종</span></h2></div><input id="dexQ" type="search" autocomplete="off" placeholder="이름으로 찾기 (예: 흰동가리, 만타, turtle)" value="'+esc(state.dexQ||'')+'">'+
