@@ -43,18 +43,19 @@ function mySea138(){var n=near138(1);if(n[0])return n[0][0];
   try{var l=localStorage.getItem('dtdo.lastSpot138');if(l&&spot(l)&&!isPool138(spot(l)))return spot(l);}catch(e){}return spot('jeju')||SPOTS[0];}
 
 /* 6) 홈 맨 위 '오늘 바다' 한 줄 + 7) 내 근처 포인트 */
+function nm138(s){return (LANG==='en'&&typeof EN==='object'&&EN[s.id])?EN[s.id]:s.name;}
 function sea138Html(){var c=null;try{c=JSON.parse(localStorage.getItem('dtdo.sea138')||'null');}catch(e){}var s=mySea138();
-  var line=c&&c.id===s.id&&c.h?c.h:'<b>'+L138('오늘 바다','Today')+'</b> '+esc(s.name)+' <span class="mut">· '+L138('불러오는 중','loading')+'</span>';
+  var line=c&&c.id===s.id&&c.h?c.h:'<b>'+L138('오늘 바다','Today')+'</b> '+esc(nm138(s))+' <span class="mut">· '+L138('불러오는 중','loading')+'</span>';
   var N=near138(3,true);
   return '<div id="sea138" class="panel"><a class="s138l" href="#spot-'+esc(s.id)+'">'+line+'</a><button type="button" class="chip s138g" data-near138>'+(geo138()?L138('📍 다시 찾기','📍 Refresh'):L138('📍 내 근처','📍 Near me'))+'</button>'+
-    (N.length?'<div class="s138n">'+N.map(function(x){return '<a class="chip" href="#spot-'+esc(x[0].id)+'">'+esc(x[0].name)+' <span class="mut">'+(x[1]<10?x[1].toFixed(1):Math.round(x[1]))+'km</span></a>';}).join('')+'</div>':'')+'</div>';}
+    (N.length?'<div class="s138n">'+N.map(function(x){return '<a class="chip" href="#spot-'+esc(x[0].id)+'">'+esc(nm138(x[0]))+' <span class="mut">'+(x[1]<10?x[1].toFixed(1):Math.round(x[1]))+'km</span></a>';}).join('')+'</div>':'')+'</div>';}
 function sea138(){if(cur()!=='home')return;var v=document.querySelector('#main .view');if(!v)return;var vh=v.querySelector(':scope > .vh');if(!vh)return;var box=document.getElementById('sea138');
   var g=geo138(),key=mySea138().id+'|'+(g?g.la+','+g.lo:'');if(!box||box.dataset.k!==key){var w=document.createElement('div');w.innerHTML=sea138Html();var nb=w.firstChild;nb.dataset.k=key;if(box)box.replaceWith(nb);else vh.after(nb);box=nb;}else if(box.previousElementSibling!==vh)vh.after(box);
   var s=mySea138(),c=null;try{c=JSON.parse(localStorage.getItem('dtdo.sea138')||'null');}catch(e){}if(c&&c.id===s.id&&Date.now()-c.at<18e5)return;if(sea138.busy===s.id)return;sea138.busy=s.id;
   Promise.all([omGet('now2',s).catch(function(){return null;}),omGet('wx',s).catch(function(){return null;})]).then(function(r){sea138.busy=null;var m=r[0]&&r[0].current,w=r[1]&&r[1].current;if(!m&&!w)return;
     var wv=m&&m.wave_height,sst=m&&m.sea_surface_temperature,cu=m&&m.ocean_current_velocity,wd=w&&w.wind_speed_10m,sc=dciScore(wv,wd,cu),g=dciGrade(sc);
     var P=[];if(wv!=null)P.push(L138('파고 ','Waves ')+wv.toFixed(1)+'m');if(sst!=null)P.push(L138('수온 ','Water ')+sst.toFixed(1)+'℃');if(wd!=null)P.push(L138('바람 ','Wind ')+wd.toFixed(1)+'m/s');
-    var line='<b>'+L138('오늘 바다','Today')+'</b> '+esc(s.name)+(P.length?' <span class="mut">· '+P.join(' · ')+'</span>':'')+(wv!=null?' <span class="s138s s138g'+g[0]+'">'+L138('다이빙 ','Diving ')+g[1]+'</span>':'');
+    var line='<b>'+L138('오늘 바다','Today')+'</b> '+esc(nm138(s))+(P.length?' <span class="mut">· '+P.join(' · ')+'</span>':'')+(wv!=null?' <span class="s138s s138g'+g[0]+'">'+L138('다이빙 ','Diving ')+g[1]+'</span>':'');
     try{localStorage.setItem('dtdo.sea138',JSON.stringify({id:s.id,h:line,at:Date.now()}));}catch(e){}var a=document.querySelector('#sea138 .s138l');if(a&&cur()==='home')a.innerHTML=line;});}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-near138]');if(!b)return;e.preventDefault();if(!navigator.geolocation){toast(L138('이 기기에서는 위치를 쓸 수 없어요.','Location is not available on this device.'));return;}
   b.disabled=true;b.textContent=L138('위치 찾는 중…','Locating…');
