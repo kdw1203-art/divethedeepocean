@@ -23,8 +23,7 @@ var SYN=[['만타','쥐가오리','manta'],['거북','바다거북','turtle'],['
 (function(){if(typeof INDEX==='undefined')return;INDEX.forEach(function(x){var k=String(x.k||'').toLowerCase()+' '+String(x.t||'').toLowerCase(),add=[];SYN.forEach(function(g){if(g.some(function(w){return k.indexOf(w.toLowerCase())>=0;}))add=add.concat(g);});if(add.length)x.k+=' '+add.join(' ');});})();
 
 /* 39 포인트 정보 기준일과 출처 */
-var _spot15=V.spot;V.spot=function(id){var h=_spot15(id);var p='<p class="small" style="margin:8px 0 0">정보 기준: 2026년 11월 · 수심·시즌·가는 길은 현지 다이빙 센터 안내와 공개 자료를 모아 정리했어요. 현지 사정과 다르면 \'수정 제안하기\'로 알려 주세요.</p>';
-  return h.replace('<div class="panel"><h2>정보가 틀렸나요?</h2>','<div class="panel"><h2>정보가 틀렸나요?</h2>'+p);};
+/* 포인트 화면 덧씌우기는 up142.js로 옮겼어요 */
 
 /* 40 모임 안전: 처음 만나는 사람 주의, 참가 조건 확인 */
 function certRank(c){c=String(c||'');if(/인스트럭터|다이브마스터/.test(c))return 4;if(/레스큐/.test(c))return 3;if(/어드밴스드|AIDA 3|AIDA 4/.test(c))return 2;if(/오픈워터|AIDA 2/.test(c))return 1;return 0;}

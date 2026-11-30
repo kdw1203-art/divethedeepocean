@@ -8,9 +8,7 @@ var _log17=V.log;V.log=function(){var h=_log17();if((state.userLogs||[]).length)
   return h.indexOf('id="uddfIn"')<0?h:h.replace(/(<div class="stats">[\s\S]*?<\/div><\/div>)/,'$1'+c);};
 
 /* 17 · 97 포인트 화면: 아래 고정 바 (찜 · 다녀왔어요 · 근처 업체 · 응급) */
-var _spot17=V.spot;V.spot=function(id){var h=_spot17(id),s=spot(id);if(!s)return h;var fv=!!state.favs[id],vs=!!(state.visited[id]||logVisited()[id]);
-  var bar='<div class="sbar" role="group" aria-label="빠른 동작"><button class="chip" type="button" data-fav="'+id+'" aria-pressed="'+fv+'">'+(fv?'♥ 찜함':'♡ 찜')+'</button><button class="chip" type="button" data-visit="'+id+'" aria-pressed="'+vs+'">'+(vs?'✓ 다녀옴':'다녀왔어요')+'</button><button class="chip" type="button" data-emg="1">응급</button><a class="btn btn-pri" href="#resorts" data-near="'+id+'">근처 업체</a></div>';
-  var k=h.lastIndexOf('<div class="foot">');return (k<0?h+bar:h.slice(0,k)+bar+h.slice(k)).replace('<div class="vh">','<div class="vh hasbarmark">');};
+/* 포인트 화면 덧씌우기는 up142.js로 옮겼어요 */
 document.addEventListener('click',function(e){var t=e.target.closest('[data-near]');if(t){state.rsp=t.dataset.near;return;}
   if(e.target.closest('[data-emg]')){var p=[].filter.call(document.querySelectorAll('#main .panel h2'),function(x){return /응급 연락처/.test(x.textContent);})[0];if(p)p.scrollIntoView({behavior:'smooth',block:'start'});}});
 

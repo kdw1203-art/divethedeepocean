@@ -90,10 +90,7 @@ var _edu5=V.edu;V.edu=function(){var h=_edu5();if(!BE.on)return h;var L=pb2().fi
   var i0=h.indexOf('<div class="panel"><h2>강사 찾기</h2>');if(i0<0)return h+p;var i1=h.indexOf('</p></div>',i0);return h.slice(0,i0)+p+h.slice(i1+10);};
 
 /* ---------- 132 렌탈 가격 비교 (포인트) ---------- */
-var _spot5=V.spot;V.spot=function(id){var h=_spot5(id),s=spot(state.sel);if(!s||!BE.on)return h;var L=pb2().filter(function(b){return b.spot===s.id;}),rows=[];
-  L.forEach(function(b){(b.price_list||[]).forEach(function(x){if(/렌탈|대여|rent/i.test(x.n||''))rows.push([b,x]);});});
-  if(!rows.length)return h;var p='<div class="panel"><h2>렌탈 가격 비교</h2><div class="list">'+rows.map(function(r){return item({href:'#biz-d'+r[0].id,t:esc(r[1].n),s:esc(r[0].name),r:esc(r[1].p)});}).join('')+'</div><p class="small" style="margin:8px 0 0">입점 업체가 올린 가격표 기준이에요.</p></div>';
-  return h.replace('<div class="panel" id="obsBox">',p+'<div class="panel" id="obsBox">');};
+/* 포인트 화면 덧씌우기는 up142.js로 옮겼어요 */
 
 /* ---------- 126 찜 · 가격 내림 · 129 정비점 · 136 설명서 ---------- */
 state.wish=LS.get('wish',{});

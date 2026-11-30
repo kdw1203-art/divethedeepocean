@@ -126,7 +126,7 @@ document.addEventListener('change',function(e){var i=e.target.closest&&e.target.
   var s=document.querySelector('[data-rvp138s]');RVP138.busy=true;if(s)s.textContent=L138('올리는 중…','Uploading…');
   shrink(i.files[0],function(u){if(!u){RVP138.busy=false;if(s)s.textContent=L138('사진을 읽지 못했어요','Could not read the photo');return;}upload('media',dataUrlToBlob(u),'review.jpg').then(function(p){RVP138.path=p;RVP138.busy=false;if(s)s.innerHTML='<img src="'+esc(u)+'" alt="" style="height:44px;border-radius:8px;vertical-align:middle"> '+L138('붙였어요','Attached');},function(){RVP138.busy=false;if(s)s.textContent=L138('올리지 못했어요','Upload failed');});});});
 (function(){var hook=function(){if(!BE.on||!BE.sb||BE.sb.from._rv138)return;var _from=BE.sb.from.bind(BE.sb);BE.sb.from=function(t){var q=_from(t);if(t==='spot_reviews'&&RVP138.path){var _ins=q.insert.bind(q);q.insert=function(row){if(row&&!Array.isArray(row)&&RVP138.path){row=Object.assign({},row,{photo:RVP138.path});RVP138.path=null;}return _ins(row);};}return q;};BE.sb.from._rv138=1;};hook();var _a=after;after=function(){hook();_a();};})();
-(function(){var _s=V.spot;V.spot=function(){var h=_s.apply(this,arguments);var R=state.rv&&state.rv[state.sel];if(R&&R.length)R.forEach(function(r){if(!r.photo)return;var k='<span style="white-space:pre-wrap">'+esc(r.body)+'</span>';var i=h.indexOf(k);if(i<0)return;var u=pubUrl(r.photo);h=h.slice(0,i+k.length)+'<a class="rvph138" href="'+esc(u)+'" target="_blank" rel="noopener"><img src="'+esc(u)+'" alt="'+L138('후기 사진','Review photo')+'" loading="lazy"></a>'+h.slice(i+k.length);});return h;};})();
+/* 포인트 화면 덧씌우기는 up142.js로 옮겼어요 */
 (function(){var st=document.createElement('style');st.textContent='.rvph138{display:block;margin-top:6px}.rvph138 img{max-width:100%;width:220px;height:150px;object-fit:cover;border-radius:12px;display:block}';document.head.appendChild(st);})();
 
 /* 19) 난이도 표시 통일: 입문 · 초급 · 중급 · 상급 4단계 막대 + 권장 자격 (포인트 화면 · 비교표) */
@@ -161,7 +161,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-mw13
     [].forEach.call(document.querySelectorAll('.sheet [data-report]'),function(x){x.onclick=function(){report(x.dataset.report,x.dataset.rid);};});}});
 var _after138mt=after;after=function(){_after138mt();if(cur()==="meet"){mtAct138();}};
 /* 25) 포인트 후기도 신고할 수 있게 (내 후기 빼고) */
-(function(){var _s=V.spot;V.spot=function(){var h=_s.apply(this,arguments);var R=state.rv&&state.rv[state.sel],me=BE.user&&BE.user.id;if(R&&R.length&&me)R.forEach(function(r){if(r.owner===me)return;var k='<span style="white-space:pre-wrap">'+esc(r.body)+'</span>';var i=h.indexOf(k);if(i<0)return;var j=h.indexOf('</div>',i);if(j<0)return;h=h.slice(0,j)+'<span><button class="chip" type="button" data-report="review" data-rid="'+r.id+'" style="min-height:28px;height:28px;font-size:12px">'+L138('신고','Report')+'</button></span>'+h.slice(j);});return h;};})();
+/* 포인트 화면 덧씌우기는 up142.js로 옮겼어요 */
 
 /* ===== 운영 ===== */
 /* 27) 광고 성과 리포트: 광고 통계 창에 주 단위 요약 (노출 · 클릭 · 클릭률 · 업체 페이지 방문 · 예약 문의) */

@@ -132,6 +132,14 @@
    "destination": "/api/l?k=t&v=:v"
   },
   {
+   "source": "/spot",
+   "destination": "/spot/index.html"
+  },
+  {
+   "source": "/en/spot",
+   "destination": "/en/spot/index.html"
+  },
+  {
    "source": "/spot/:id",
    "destination": "/spot/:id.html"
   },

@@ -43,15 +43,7 @@ function homeMapInit(){var el=document.getElementById('homemap');if(!el)return;l
 
 /* ---------- 포인트: 다녀왔어요 · 리뷰 ---------- */
 state.rv={};
-var _spot2=V.spot;V.spot=function(id){var h=_spot2(id),s=spot(state.sel),R=state.rv[s.id];
-  h=h.replace('<button class="chip" type="button" data-share=',visBtn(s.id)+'<button class="chip" type="button" data-share=');
-  var avg=R&&R.length?(R.reduce(function(a,r){return a+r.rating;},0)/R.length):0;
-  if(avg)h=h.replace('<span class="en">'+EN[s.id]+'</span> · ','<span class="stars">★ '+avg.toFixed(1)+'</span> 후기 '+R.length+' · <span class="en">'+EN[s.id]+'</span> · ');
-  var mine=R&&BE.user?R.filter(function(r){return r.owner===BE.user.id;})[0]:null;
-  var box='<div class="panel" id="rvBox"><h2>다녀온 다이버 후기 '+(R?R.length:'')+(avg?' <span class="stars">★ '+avg.toFixed(1)+'</span>':'')+'</h2>'+
-   (!BE.on?'<p class="empty">실제 서비스에서 후기를 볼 수 있어요.</p>':R===undefined?'<p class="empty">불러오는 중이에요.</p>':(R.length?R.map(function(r){return '<div class="rv"><span><span class="stars">'+'★★★★★'.slice(0,r.rating)+'<span style="color:var(--line)">'+'★★★★★'.slice(r.rating)+'</span></span> <b>'+esc(r.author_nick)+'</b> <span class="small">'+(r.dived_on?esc(r.dived_on)+' 다이빙':'')+'</span></span><span style="white-space:pre-wrap">'+esc(r.body)+'</span>'+(BE.user&&r.owner===BE.user.id?'<span><button class="chip" type="button" data-rvdel="'+r.id+'" style="min-height:30px;height:30px">삭제</button></span>':'')+'</div>';}).join(''):'<p class="empty">아직 후기가 없어요. 다녀오셨다면 첫 후기를 남겨 주세요.</p>')+
-   (mine?'':'<form id="rvForm" class="form" style="margin-top:12px" novalidate><div style="grid-column:1/-1"><span class="small">별점</span><div class="starpick" role="radiogroup" aria-label="별점">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-star="'+n+'" class="'+((state.rvStar||0)>=n?'on':'')+'" aria-label="'+n+'점">★</button>';}).join('')+'</div></div><label for="rvDate">다이빙한 날<input id="rvDate" type="date"></label><label for="rvBody" style="grid-column:1/-1">후기<textarea id="rvBody" rows="3" maxlength="1000" placeholder="시야, 조류, 만난 생물, 센터 브리핑 등"></textarea></label><div style="grid-column:1/-1"><button class="btn btn-pri" type="submit">후기 남기기</button></div></form>'))+'</div>';
-  return h.replace('<div class="panel" id="obsBox">',box+'<div class="panel" id="obsBox">');};
+/* 포인트 화면 덧씌우기는 up142.js로 옮겼어요 */
 function rvLoad(sid){if(!BE.on||state.rv[sid]!==undefined||rvLoad[sid])return;rvLoad[sid]=1;BE.sb.from('spot_reviews').select('*').eq('spot',sid).order('created_at',{ascending:false}).limit(100).then(function(r){rvLoad[sid]=0;state.rv[sid]=r.data||[];if(cur()==='spot'&&state.sel===sid)rerender();});}
 
 /* ---------- 판매글: 완료 처리 · 메시지 ---------- */

@@ -42,10 +42,7 @@ function danFor(s){var c=s.country;if(c==='일본')return ['DAN 재팬','+81-3-3
 function emgPanel(s){var n=EMG[s.country],d=danFor(s);
   return '<div class="panel"><h2>응급 연락처</h2><table class="emg"><tr><td>현지 응급</td><td>'+(n?n.map(function(x){var num=x.split(' ')[0];return '<a href="tel:'+num+'">'+esc(x)+'</a>';}).join('<br>'):'현지 센터에 먼저 확인해 두세요')+'</td></tr><tr><td>잠수병 상담</td><td>'+d[0]+' 24시간 <a href="tel:'+d[1].replace(/-/g,'')+'">'+d[1]+'</a></td></tr><tr><td>감압 챔버</td><td><a href="https://www.google.com/maps/search/hyperbaric+chamber/@'+s.lat+','+s.lon+',9z" target="_blank" rel="noopener">가까운 곳 지도에서 찾기</a></td></tr></table><p class="small" style="margin:8px 0 0">번호는 바뀔 수 있어요. 출발 전에 이용하는 센터에 응급 절차와 가장 가까운 챔버를 꼭 다시 물어보세요.</p></div>';}
 
-var _spot4=V.spot;V.spot=function(id){var h=_spot4(id),s=spot(state.sel);if(!s)return h;
-  var add='<div class="cols"><div class="panel prof"><h2>수심 프로필</h2>'+profSvg(s)+'<p class="small" style="margin:6px 0 0">'+esc(s.depth)+' · 실제 지형은 포인트마다 달라요. 권장 수심은 난이도('+esc(s.lv)+') 기준이에요.</p></div><div class="panel tide" id="tideBox"><h2>조석 (해수면 높이)</h2><p class="empty" style="margin:0">불러오는 중이에요.</p></div></div>';
-  h=h.replace('<div class="panel" id="seaToday">',add+'<div class="panel" id="seaToday">');
-  var i=h.lastIndexOf('</div>');return h.slice(0,i)+emgPanel(s)+h.slice(i);};
+/* 포인트 화면 덧씌우기는 up142.js로 옮겼어요 */
 
 /* 57 조석 */
 tideLoad.c={};
