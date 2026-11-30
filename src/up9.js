@@ -80,7 +80,7 @@ if(LANG==='en'){var _mo9q=[],_mo9=new MutationObserver(function(ms){ms.forEach(f
   (function(){var st=document.createElement('style');st.textContent='.enbar{background:var(--soft);border-radius:12px;padding:8px 12px;font-size:13px;margin-bottom:12px}';document.head.appendChild(st);})();}
 /* 언어 바꾸기: 바닥글과 계정 화면 */
 var _foot9=foot;foot=function(){var h=_foot9();var b='<button class="lnk" type="button" id="langBtn" data-noen>'+(LANG==='en'?'한국어로 보기':'English')+'</button>';var i=h.indexOf('</div>');return i<0?h+b:h.slice(0,i)+' · '+b+h.slice(i);};
-var _home9=V.home;V.home=function(){var h=_home9();if(LANG!=='en')return h;return h.replace('<div class="vh">','<p class="enbar" data-noen>English view (beta): menus, buttons, spot names and tags are in English. Longer descriptions are still in Korean.</p><div class="vh">');};
+/* 홈 화면 덧씌우기는 up141.js 한 곳에서 해요 */
 document.addEventListener('click',function(e){if(e.target.id!=='langBtn')return;var n=LANG==='en'?'ko':'en';LS.set('lang',n);location.reload();});
 
 /* 영어 화면에서는 지도 글자도 영어로 */
