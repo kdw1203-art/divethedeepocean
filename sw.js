@@ -1,4 +1,4 @@
-const C='dtdo-2015e1da';const SHELL=['/','/manifest.json','/assets/app.2015e1da.css','/assets/app.2015e1da.js','/assets/icon-192.png'];
+const C='dtdo-a4c7692c';const SHELL=['/','/manifest.json','/assets/app.a4c7692c.css','/assets/app.a4c7692c.js','/assets/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;

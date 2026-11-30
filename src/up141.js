@@ -1,15 +1,11 @@
 /* ================= 141: 홈 덧씌우기 한 곳 · 영어 약관/처리방침 · 1기 배지 공개 · 정보 수정 제안 · 의견 모아보기 · 공지 예약 ================= */
 
-/* ---------- 1) 홈 화면: up9(영어 안내) · up128(프로모션) · up140(1기 감사 카드)에 흩어져 있던 덧씌우기를 순서 그대로 한 곳에 ---------- */
+/* ---------- 1) 홈 화면: up9(영어 안내) · up128(프로모션)에 흩어져 있던 덧씌우기를 순서 그대로 한 곳에 ---------- */
 (function(base){V.home=function(a){var h=base.apply(this,arguments);
   /* 1-1 영어 화면 안내 (옛 up9) */
   if(LANG==='en'&&h.indexOf('class="enbar"')<0)h=h.replace('<div class="vh">','<p class="enbar" data-noen>English view (beta): menus, buttons, spot names and tags are in English. Longer descriptions are still in Korean.</p><div class="vh">');
   /* 1-2 프로모션 슬라이드 (옛 up128) */
   if(typeof promoOn128==='function'&&promoOn128()&&h.indexOf('id="prHome"')<0){var d=document.createElement('div');d.innerHTML=h;var vh=d.querySelector(':scope > .vh');if(vh)vh.insertAdjacentHTML('afterend',promoHtml128());else d.insertAdjacentHTML('afterbegin',promoHtml128());h=d.innerHTML;}
-  /* 1-3 1기 모집 감사 카드 (옛 up140) */
-  var t=Date.now();if(typeof BETA140==='object'&&t>BETA140.end&&t<=BETA140.thanksTo&&!LS.get('thx140',0)&&h.indexOf('id="thx140"')<0){var en=LANG==='en';
-    var c='<div class="panel" id="thx140"><div class="t140"><div style="flex:1"><b>'+(en?'First diver recruitment is closed':'1기 다이버 모집이 끝났어요')+'</b><span class="small">'+(beta140()?(en?'Thanks for joining early. Tell us what to fix first.':'초기에 함께해 주셔서 고마워요. 써 보면서 불편했던 점을 알려 주세요.'):(en?'Thanks to everyone who joined. Tell us what you think.':'참여해 주신 분들께 고마워요. 써 보신 소감을 남겨 주세요.'))+'</span></div><a class="btn btn-pri" href="#" data-fbopen="1">'+(en?'Feedback':'의견 보내기')+'</a><button class="chip" type="button" data-thx140 aria-label="'+(en?'Close':'닫기')+'">×</button></div></div>';
-    var k=h.indexOf('<div class="panel');h=k<0?c+h:h.slice(0,k)+c+h.slice(k);}
   return h;};})(V.home);
 
 /* ---------- 2) 영어 화면의 이용약관 · 개인정보 처리방침: 영문 번역본 (한국어 원문이 우선) ---------- */

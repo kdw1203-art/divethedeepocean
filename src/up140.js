@@ -58,14 +58,13 @@ V.privacy=function(arg){setTitle('개인정보 처리방침');var now=ppNow140()
   var _a=after;after=function(){_a();setTimeout(show,1200);};
 })();
 
-/* ---------- 4) 1기 다이버: 12월 18일까지 가입한 회원에게 배지, 모집이 끝나면 홈에 감사 카드 ---------- */
+/* ---------- 4) 1기 다이버: 12월 18일까지 가입한 회원에게 배지 ---------- */
 var BETA140={end:Date.parse('2026-12-18T23:59:59+09:00'),thanksTo:Date.parse('2026-12-31T23:59:59+09:00')};
 function beta140(){var u=BE.user;return !!(u&&u.created_at&&Date.parse(u.created_at)<=BETA140.end);}
 (function(){var st=document.createElement('style');st.textContent='.b140{display:inline-flex;align-items:center;gap:4px;font:700 12px Sora,sans-serif;color:#0b5c7a;background:#dff3fb;border:1px solid #b5e2f3;border-radius:999px;padding:3px 9px;margin:6px 0 0;vertical-align:middle}[data-theme=dark] .b140,.dark .b140{color:#bfe9f8;background:#0f3a4a;border-color:#1d5b72}.t140{display:flex;gap:12px;align-items:center}.t140 b{display:block;font-size:15px}.t140 .btn{flex:none}';document.head.appendChild(st);})();
 if(V.profile){var _vProf140=V.profile;V.profile=function(a){var h=_vProf140.apply(this,arguments);if(!beta140()||h.indexOf('class="b140"')>=0)return h;var i=h.indexOf('</h1>');if(i<0)return h;
   return h.slice(0,i+5)+'<span class="b140" title="'+(LANG==='en'?'Joined during the first diver recruitment (Nov 22 – Dec 18, 2026)':'첫 번째 다이버 모집(2026.11.22~12.18) 때 함께한 회원')+'">🌊 '+(LANG==='en'?'1st-gen diver':'1기 다이버')+'</span>'+h.slice(i+5);};}
 /* 홈 화면 덧씌우기는 up141.js 한 곳에서 해요 */
-document.addEventListener('click',function(e){if(e.target.closest('[data-thx140]')){LS.set('thx140',1);var b=document.getElementById('thx140');if(b)b.remove();}});
 
 /* ---------- 5) 영어 화면: 한글 주소는 로마자 표기(영문 주소 순서), 영문명이 없는 국내 업체명은 로마자로 ---------- */
 var ROM140=(function(){var I=['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'],M=['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'],
