@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="naver-site-verification" content="2f2602997795240d81a3813ed4621d9f815efd58" />
 <meta name="google-site-verification" content="YszcuoKneABI6ZnPVV580uqvMQYUYBk5kV4vsWUdQ4A" />
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dive the deep ocean">
 <meta property="og:title" content="Dive the deep ocean · 숨 한 번 고르고, 더 깊은 바다로">
@@ -32,6 +33,9 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6291134577962996" crossorigin="anonymous"></script></head>
 <body>
 <style id="spCss">
+/* 홈 화면 앱: 화면 맨 위(상태 표시줄)까지 쓰는 설정. 상단 바는 상태 표시줄 높이만큼 늘리고 그 부분을 남색으로 칠해 흰 시계·배터리 글자가 보이게 */
+.topbar{height:calc(60px + env(safe-area-inset-top))!important;background:linear-gradient(#0B1F2E,#0B1F2E) top/100% env(safe-area-inset-top) no-repeat,var(--panel)!important}
+.offline{padding-top:calc(env(safe-area-inset-top) + 6px)!important}
 #splash{position:fixed;inset:0;z-index:99999;display:none;transition:opacity .35s ease;animation:spFail 0s 9s forwards;font-family:'Noto Sans KR','Pretendard',system-ui,sans-serif}
 html[data-sp] #splash{display:block}
 #splash.out{opacity:0;pointer-events:none}
