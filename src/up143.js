@@ -37,8 +37,11 @@ if(V.admin){var _vAdm143=V.admin;V.admin=function(){var h=_vAdm143.apply(this,ar
 document.addEventListener('click',function(e){var t=e.target.closest('[data-bk143]');if(!t)return;t.disabled=true;
   BE.sb.functions.invoke('backup-download',{body:{}}).then(function(r){t.disabled=false;var d=r&&r.data;if(r.error||!d||!d.url)return toast(d&&d.error==='none'?'아직 백업이 없어요':'링크를 만들지 못했어요. 2단계 인증으로 다시 로그인해 주세요');location.href=d.url;toast('내려받기를 시작했어요 · '+d.name);});});
 
-/* ---------- 5) 홈 맨 아래 '홈 화면 편집' 옆에 '홈 화면에 추가' 버튼 (이미 앱처럼 열었으면 숨김) ---------- */
+/* ---------- 5) 홈 맨 아래 '홈 화면 편집' 옆에 '홈 화면에 추가' 버튼 (항상 보임. 이미 홈 화면 앱으로 열었으면 눌렀을 때 그렇다고 알려 줌) ---------- */
 (function(){var st=document.createElement('style');st.textContent='.hed138{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}';document.head.appendChild(st);
-  function put(){if(cur()!=='home'||typeof a2hsOn127!=='function'||!a2hsOn127())return;var w=document.querySelector('#main .view > .hed138');if(!w||w.querySelector('[data-a2hs]'))return;
-    var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('data-a2hs','');b.textContent=LANG==='en'?'Add to home screen':'홈 화면에 추가';w.appendChild(b);}
+  function put(){if(cur()!=='home')return;var w=document.querySelector('#main .view > .hed138');if(!w||w.querySelector('[data-a2hs143]'))return;
+    var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('data-a2hs143','');b.textContent=LANG==='en'?'Add to home screen':'홈 화면에 추가';w.appendChild(b);}
+  document.addEventListener('click',function(e){if(!e.target.closest('[data-a2hs143]'))return;e.preventDefault();
+    if(typeof a2hsOn127==='function'&&!a2hsOn127())return toast(LANG==='en'?'Already added — you are using the home screen app.':'이미 홈 화면에 추가되어 있습니다. 지금 홈 화면 앱으로 보고 계십니다.');
+    if(typeof a2hsSheet127==='function')a2hsSheet127();});
   var _a=after;after=function(){_a();put();setTimeout(put,800);};})();
