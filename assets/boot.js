@@ -1,1 +1,1 @@
-(function(){var h=location.hash;if(h&&h!=='#home'&&h!=='#'){document.documentElement.className+=' deep';}})();
+(function(){var d=document.documentElement,h=location.hash;if(h&&h!=='#home'&&h!=='#'){d.className+=' deep';}try{d.setAttribute('data-sp',['a','b','c'][Math.floor(Math.random()*3)]);d.style.setProperty('--spo',(-Math.floor(Math.random()*10)*0.9)+'s');window.__sp0=Date.now();window.__spQuick=!!sessionStorage.getItem('spl');sessionStorage.setItem('spl','1');}catch(e){d.setAttribute('data-sp','a');}})();

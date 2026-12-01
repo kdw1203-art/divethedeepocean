@@ -28,9 +28,95 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="/assets/app.86d2058f.css">
+<link rel="stylesheet" href="/assets/app.c1df71d7.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6291134577962996" crossorigin="anonymous"></script></head>
 <body>
+<style id="spCss">
+#splash{position:fixed;inset:0;z-index:99999;display:none;transition:opacity .35s ease;animation:spFail 0s 9s forwards;font-family:'Noto Sans KR','Pretendard',system-ui,sans-serif}
+html[data-sp] #splash{display:block}
+#splash.out{opacity:0;pointer-events:none}
+@keyframes spFail{to{opacity:0;visibility:hidden;pointer-events:none}}
+#splash .sp{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+html[data-sp="a"] #splash .spa,html[data-sp="b"] #splash .spb,html[data-sp="c"] #splash .spc{display:flex}
+#splash .sx-nm{font-family:'Sora',system-ui,sans-serif;font-weight:700;white-space:nowrap}
+#splash .sx-tg{margin:0}
+/* A 물결이 차오르는 로고 */
+#splash .spa{background:#F1F5F8;gap:28px}
+#splash .spa .sx-wv path{stroke-dasharray:100;stroke-dashoffset:100;animation:spDraw .9s cubic-bezier(.6,.05,.2,1) forwards}
+#splash .spa .sx-wv g{animation:spSway 1.8s ease-in-out infinite}
+#splash .spa .sx-wv g:nth-child(2){animation-delay:-.45s}#splash .spa .sx-wv g:nth-child(3){animation-delay:-.9s}#splash .spa .sx-wv g:nth-child(4){animation-delay:-1.35s}
+#splash .spa .sx-wv g:nth-child(2) path{animation-delay:.1s}#splash .spa .sx-wv g:nth-child(3) path{animation-delay:.2s}#splash .spa .sx-wv g:nth-child(4) path{animation-delay:.3s}
+#splash .spa .sx-w{display:inline-block;opacity:0;transform:translateY(18px);animation:spRise .6s cubic-bezier(.2,.8,.2,1) forwards}
+#splash .spa .sx-w:nth-child(1){animation-delay:.35s}#splash .spa .sx-w:nth-child(2){animation-delay:.43s}#splash .spa .sx-w:nth-child(3){animation-delay:.51s}#splash .spa .sx-w:nth-child(4){animation-delay:.59s}
+#splash .spa .sx-tg{font-size:15px;color:#3D5566;opacity:0;animation:spFade .5s .7s forwards}
+#splash .spa .sx-bar{position:absolute;bottom:96px;width:120px;height:4px;border-radius:2px;background:#D6E2EA;overflow:hidden}
+#splash .spa .sx-bar i{display:block;height:100%;width:40%;border-radius:2px;background:#0A5C8A;animation:spRun 1.4s ease-in-out infinite}
+/* B 소나가 퍼지는 로고 */
+#splash .spb{background:#081722;gap:32px}
+#splash .spb .sx-arc{transform-box:fill-box;transform-origin:50% 100%;opacity:0;animation:spArc .6s cubic-bezier(.2,.7,.2,1) forwards,spPulse 2.4s 1s ease-in-out infinite}
+#splash .spb .sx-a2{animation-delay:.18s,1.18s}#splash .spb .sx-a3{animation-delay:.36s,1.36s}
+#splash .spb .sx-dot{transform-box:fill-box;transform-origin:50% 50%;animation:spDot 1.2s ease-in-out infinite}
+#splash .spb .sx-ring{position:absolute;left:50%;top:83.8%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid #5CC8F0;opacity:0;animation:spPing 2.4s ease-out infinite}
+#splash .spb .sx-r2{animation-delay:.8s}#splash .spb .sx-r3{animation-delay:1.6s}
+#splash .spb .sx-nm{font-size:27px;color:#E7F0F5;opacity:0;animation:spTrack .8s .25s cubic-bezier(.2,.8,.2,1) forwards}
+#splash .spb .sx-tg{font-size:14px;color:#9FC3D6}
+#splash .spb .sx-dots span{animation:spBlink 1.2s infinite}#splash .spb .sx-dots span:nth-child(2){animation-delay:.2s}#splash .spb .sx-dots span:nth-child(3){animation-delay:.4s}
+#splash .spb .sx-ft{position:absolute;bottom:72px;margin:0;font-size:13px;color:#7FA6BB}
+/* C 깊이 내려가는 화면 */
+#splash .spc{gap:30px;background:linear-gradient(180deg,#5CC8F0 0%,#2C8FC4 22%,#0A5C8A 48%,#0B1F2E 78%,#06121B 100%);background-size:100% 260%;animation:spSink 3.2s cubic-bezier(.45,0,.2,1) infinite alternate}
+#splash .spc .sx-bub{position:absolute;bottom:-20px;border-radius:50%;border:1.5px solid rgba(220,244,255,.75);background:rgba(220,244,255,.12);animation:spUp 3.2s ease-in infinite}
+#splash .spc .sx-rul{position:absolute;right:18px;top:0;bottom:0;width:16px;opacity:.55;background:repeating-linear-gradient(180deg,#DCF4FF 0 2px,transparent 2px 24px) right/8px 100% no-repeat,repeating-linear-gradient(180deg,#DCF4FF 0 2px,transparent 2px 120px) right/16px 100% no-repeat;animation:spRul 3.2s linear infinite}
+#splash .spc .sx-logo{width:120px;height:120px;border-radius:50%;background:#F1F5F8;border:2px solid rgba(220,244,255,.9);box-shadow:0 10px 30px rgba(6,18,27,.35);display:flex;align-items:center;justify-content:center;animation:spBob 3.2s ease-in-out infinite}
+#splash .spc .sx-mk{overflow:hidden;display:block}
+#splash .spc .sx-mk > span{display:block;transform:translateY(110%);animation:spReveal .7s .2s cubic-bezier(.2,.8,.2,1) forwards}
+#splash .spc .sx-mk.sx-m2 > span{animation-delay:.32s}
+#splash .spc .sx-tg{position:absolute;bottom:72px;font-size:14px;color:#CDE6F2}
+#splash .sx-q{position:relative;height:20px;width:280px;font-size:13px;line-height:20px}
+#splash .sx-q span{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;opacity:0;animation:spQ 9s linear infinite;animation-delay:calc(var(--spo,0s) + var(--i) * .9s)}
+@keyframes spQ{0%{opacity:0;transform:translateY(6px)}1.5%{opacity:1;transform:none}9%{opacity:1;transform:none}10.5%{opacity:0;transform:translateY(-6px)}100%{opacity:0}}
+#splash .spa .sx-q{position:absolute;bottom:62px;color:#5B7385}
+#splash .spb .sx-q{color:#9FC3D6;font-size:14px}
+#splash .spc .sx-q{position:absolute;bottom:104px;color:#DCF4FF}
+@keyframes spDraw{to{stroke-dashoffset:0}}
+@keyframes spSway{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+@keyframes spRise{to{opacity:1;transform:none}}
+@keyframes spFade{to{opacity:1}}
+@keyframes spRun{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@keyframes spArc{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+@keyframes spPulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes spDot{0%,100%{transform:scale(1)}25%{transform:scale(1.35)}50%{transform:scale(1)}}
+@keyframes spPing{0%{opacity:.7;transform:scale(.4)}100%{opacity:0;transform:scale(7)}}
+@keyframes spTrack{0%{letter-spacing:.5em;opacity:0;filter:blur(6px)}100%{letter-spacing:.02em;opacity:1;filter:blur(0)}}
+@keyframes spBlink{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes spSink{0%{background-position:0 0}100%{background-position:0 100%}}
+@keyframes spUp{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-90vh);opacity:0}}
+@keyframes spRul{0%{background-position:right 0,right 0}100%{background-position:right -120px,right -120px}}
+@keyframes spBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes spReveal{to{transform:none}}
+@media (prefers-reduced-motion:reduce){#splash *{animation:none!important}#splash .spa .sx-wv path{stroke-dashoffset:0}#splash .spa .sx-w,#splash .spa .sx-tg,#splash .spb .sx-arc,#splash .spb .sx-nm{opacity:1;transform:none}#splash .spc .sx-mk > span{transform:none}#splash .sx-q span{opacity:0}#splash .sx-q span:first-child{opacity:1}#splash .spb .sx-ring,#splash .spc .sx-bub{display:none}}
+</style>
+<div id="splash" role="status" aria-label="Dive the deep ocean 불러오는 중">
+<div class="sp spa">
+<svg class="sx-wv" viewBox="0 0 120 120" width="132" height="132" aria-hidden="true" style="overflow:visible"><g><path d="M10 28 q12.5 -11 25 0 t25 0 t25 0 t25 0" pathLength="100" fill="none" stroke="#5CC8F0" stroke-width="8" stroke-linecap="round"/></g><g><path d="M10 50 q12.5 -11 25 0 t25 0 t25 0 t25 0" pathLength="100" fill="none" stroke="#2C8FC4" stroke-width="8" stroke-linecap="round"/></g><g><path d="M10 72 q12.5 -11 25 0 t25 0 t25 0 t25 0" pathLength="100" fill="none" stroke="#0A5C8A" stroke-width="8" stroke-linecap="round"/></g><g><path d="M10 94 q12.5 -11 25 0 t25 0 t25 0 t25 0" pathLength="100" fill="none" stroke="#0B1F2E" stroke-width="8" stroke-linecap="round"/></g></svg>
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px"><div class="sx-nm" style="font-size:28px;letter-spacing:-0.01em;color:#0B1F2E;display:flex;gap:8px"><span class="sx-w">Dive</span><span class="sx-w">the</span><span class="sx-w">deep</span><span class="sx-w" style="color:#0A5C8A">ocean</span></div><p class="sx-tg">숨 한 번 고르고, 더 깊은 바다로</p></div>
+<div class="sx-bar" aria-hidden="true"><i></i></div>
+<div class="sx-q" aria-hidden="true"><span style="--i:0">장비를 점검하는 중…</span><span style="--i:1">로그북을 작성하는 중…</span><span style="--i:2">공기통 잔압을 확인하는 중…</span><span style="--i:3">버디와 수신호를 맞추는 중…</span><span style="--i:4">마스크 김 서림을 닦는 중…</span><span style="--i:5">웨이트를 조절하는 중…</span><span style="--i:6">중성부력을 잡는 중…</span><span style="--i:7">오늘 물때를 살피는 중…</span><span style="--i:8">수온을 재는 중…</span><span style="--i:9">안전정지 3분 기다리는 중…</span></div>
+</div>
+<div class="sp spb">
+<div style="position:relative;width:180px;height:111px"><span class="sx-ring" aria-hidden="true"></span><span class="sx-ring sx-r2" aria-hidden="true"></span><span class="sx-ring sx-r3" aria-hidden="true"></span><svg viewBox="0 36 120 74" width="180" height="111" aria-hidden="true" style="overflow:visible;position:absolute;inset:0"><path class="sx-arc" d="M38 98 A22 22 0 0 1 82 98" fill="none" stroke="#5CC8F0" stroke-width="7" stroke-linecap="round"/><path class="sx-arc sx-a2" d="M20 98 A40 40 0 0 1 100 98" fill="none" stroke="#2C8FC4" stroke-width="7" stroke-linecap="round"/><path class="sx-arc sx-a3" d="M4 98 A56 56 0 0 1 116 98" fill="none" stroke="#1C5C84" stroke-width="7" stroke-linecap="round"/><circle class="sx-dot" cx="60" cy="98" r="8" fill="#F6A04D"/></svg></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><div class="sx-nm">Dive the deep ocean</div><div class="sx-q" aria-hidden="true"><span style="--i:0">장비를 점검하는 중…</span><span style="--i:1">로그북을 작성하는 중…</span><span style="--i:2">공기통 잔압을 확인하는 중…</span><span style="--i:3">버디와 수신호를 맞추는 중…</span><span style="--i:4">마스크 김 서림을 닦는 중…</span><span style="--i:5">웨이트를 조절하는 중…</span><span style="--i:6">중성부력을 잡는 중…</span><span style="--i:7">오늘 물때를 살피는 중…</span><span style="--i:8">수온을 재는 중…</span><span style="--i:9">안전정지 3분 기다리는 중…</span></div></div>
+<p class="sx-ft">숨 한 번 고르고, 더 깊은 바다로</p>
+</div>
+<div class="sp spc">
+<span class="sx-bub" aria-hidden="true" style="left:16%;width:10px;height:10px"></span><span class="sx-bub" aria-hidden="true" style="left:30%;width:6px;height:6px;animation-delay:.9s"></span><span class="sx-bub" aria-hidden="true" style="left:64%;width:12px;height:12px;animation-delay:.4s"></span><span class="sx-bub" aria-hidden="true" style="left:77%;width:7px;height:7px;animation-delay:1.6s"></span><span class="sx-bub" aria-hidden="true" style="left:49%;width:5px;height:5px;animation-delay:2.2s"></span><span class="sx-bub" aria-hidden="true" style="left:22%;width:8px;height:8px;animation-delay:2.6s"></span>
+<div class="sx-rul" aria-hidden="true"></div>
+<div class="sx-logo"><svg viewBox="0 0 120 120" width="76" height="76" aria-hidden="true"><path d="M10 28 q12.5 -11 25 0 t25 0 t25 0 t25 0" fill="none" stroke="#5CC8F0" stroke-width="8" stroke-linecap="round"/><path d="M10 50 q12.5 -11 25 0 t25 0 t25 0 t25 0" fill="none" stroke="#2C8FC4" stroke-width="8" stroke-linecap="round"/><path d="M10 72 q12.5 -11 25 0 t25 0 t25 0 t25 0" fill="none" stroke="#0A5C8A" stroke-width="8" stroke-linecap="round"/><path d="M10 94 q12.5 -11 25 0 t25 0 t25 0 t25 0" fill="none" stroke="#0B1F2E" stroke-width="8" stroke-linecap="round"/></svg></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center"><span class="sx-mk"><span class="sx-nm" style="font-size:30px;color:#FFFFFF;line-height:1.2">Dive the deep</span></span><span class="sx-mk sx-m2"><span class="sx-nm" style="font-size:30px;color:#5CC8F0;line-height:1.2">ocean</span></span></div>
+<div class="sx-q" aria-hidden="true"><span style="--i:0">장비를 점검하는 중…</span><span style="--i:1">로그북을 작성하는 중…</span><span style="--i:2">공기통 잔압을 확인하는 중…</span><span style="--i:3">버디와 수신호를 맞추는 중…</span><span style="--i:4">마스크 김 서림을 닦는 중…</span><span style="--i:5">웨이트를 조절하는 중…</span><span style="--i:6">중성부력을 잡는 중…</span><span style="--i:7">오늘 물때를 살피는 중…</span><span style="--i:8">수온을 재는 중…</span><span style="--i:9">안전정지 3분 기다리는 중…</span></div>
+<p class="sx-tg">숨 한 번 고르고, 더 깊은 바다로</p>
+</div>
+</div>
+
 <div class="app">
   <header class="topbar">
     <a class="brand" href="#home"><img class="logo-l" src="/assets/brand/logo-main.svg?v=2" alt="Dive the deep ocean" width="115" height="40"><img class="logo-d" src="/assets/brand/logo-main-dark.svg?v=2" alt="Dive the deep ocean" width="115" height="40"></a>
@@ -54,6 +140,6 @@
 
 <script src="/assets/cfg.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous" defer></script>
-<script src="/assets/app.86d2058f.js" defer></script>
+<script src="/assets/app.c1df71d7.js" defer></script>
 </body>
 </html>
