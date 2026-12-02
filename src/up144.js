@@ -2,7 +2,7 @@
 (function(){
   function done(){var e=document.getElementById('splash');if(!e||e.dataset.done)return;e.dataset.done='1';
     var min=window.__spQuick?0:900,el=Date.now()-(window.__sp0||Date.now()),w=Math.max(0,min-el);
-    setTimeout(function(){e.classList.add('out');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);document.documentElement.removeAttribute('data-sp');},420);},w);}
+    setTimeout(function(){e.classList.add('out');[].forEach.call(document.querySelectorAll('meta[name=theme-color][data-o]'),function(m){m.content=m.getAttribute('data-o');m.removeAttribute('data-o');});setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);document.documentElement.removeAttribute('data-sp');},420);},w);}
   var _a=after;after=function(){_a();done();};
   window.addEventListener('load',function(){setTimeout(done,2500);});
 })();
