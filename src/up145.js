@@ -27,13 +27,18 @@
 ].join('');document.head.appendChild(st);
   document.documentElement.style.setProperty('--i6lab',LANG==='en'?'"Sites · "':'"다녀온 곳 · "');})();
 
-/* 기록하기 · 안내(!) 줄을 '기록 분석' 칸 바로 아래로 (화면 순서는 order로 정해져 있어 같은 order 4로 기록 분석 뒤에 둠) */
-(function(){var st=document.createElement('style');st.textContent='#lbAct145{order:4;display:flex;align-items:center;gap:10px}#lbAct145 .dgbtns{display:flex;align-items:center;gap:10px;flex:1;margin:0}#lbAct145 .lbnb{flex:1 1 auto;justify-content:center;min-height:48px;margin:0}#lbAct145 .dgi{order:2;flex:none;width:48px;height:48px;margin:0}';document.head.appendChild(st);
+/* 기록하기 · 안내(!) 줄을 요약 카드 바로 아래, '기록 분석' 칸 위로 (같은 order 4에서 기록 분석 앞에 둠). 화면에 그려지기 전에 옮겨 흔들림이 없게 함 */
+(function(){var st=document.createElement('style');st.textContent='body[data-r137=log] #main .view>.vh>.dgbtns,body[data-r137=log] #main .view>.vh>[data-lbnewsheet]{display:none!important}#lbAct145{order:4;display:flex;align-items:center;gap:10px}#lbAct145 .dgbtns{display:flex;align-items:center;gap:10px;flex:1;margin:0}#lbAct145 .lbnb{flex:1 1 auto;justify-content:center;min-height:48px;margin:0}#lbAct145 .dgi{order:2;flex:none;width:48px;height:48px;margin:0}';document.head.appendChild(st);
   function place(){if(cur()!=='log')return;var v=document.querySelector('#main .view');if(!v)return;var vh=v.querySelector(':scope > .vh'),g=vh&&vh.querySelector(':scope > .dgbtns'),box=document.getElementById('lbAct145');
     if(!box){box=document.createElement('div');box.id='lbAct145';box.style.setProperty('order','4','important');}
-    if(g){[].forEach.call(box.querySelectorAll('.dgbtns'),function(o){if(o!==g)o.remove();});box.appendChild(g);}
+    var nb=vh&&vh.querySelector(':scope > [data-lbnewsheet]'),has=box.querySelector('.dgbtns [data-lbnewsheet]');
+    if(has){if(g)g.remove();if(nb)nb.remove();}
+    else if(g){box.appendChild(g);}
+    else if(nb){g=document.createElement('span');g.className='dgbtns';var di=document.createElement('button');di.type='button';di.className='dgi';di.dataset.devg='sw';di.setAttribute('aria-label',LANG==='en'?'How to upload dive computer logs':'다이브 컴퓨터 기록 올리는 법');di.textContent='!';g.appendChild(di);g.appendChild(nb);box.appendChild(g);}
     var all=box.querySelectorAll('.dgbtns');for(var i=1;i<all.length;i++)all[i].remove();
     [].forEach.call(document.querySelectorAll('#lbAct145'),function(o){if(o!==box)o.remove();});
     if(!box.querySelector('.dgbtns'))return;
-    var lx=document.getElementById('lxBox');if(lx&&lx.parentNode===v){if(lx.nextSibling!==box)lx.after(box);}else if(box.parentNode!==v)v.appendChild(box);}
+    var lx=document.getElementById('lxBox');if(lx&&lx.parentNode===v){if(box.nextSibling!==lx)lx.before(box);}else if(box.parentNode!==v)v.appendChild(box);}
+  function need(){if(cur()!=='log')return false;if(document.querySelector('#main .view > .vh > .dgbtns, #main .view > .vh > [data-lbnewsheet]'))return true;var b=document.getElementById('lbAct145'),lx=document.getElementById('lxBox');return !!(b&&lx&&b.nextSibling!==lx);}
+  var mn=document.getElementById('main');if(mn&&window.MutationObserver)new MutationObserver(function(){if(need())place();}).observe(mn,{childList:true,subtree:true});
   var _a=after;after=function(){_a();place();setTimeout(place,600);setTimeout(place,1800);};})();
