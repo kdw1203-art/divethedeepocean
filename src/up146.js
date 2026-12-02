@@ -32,9 +32,13 @@ var LD146={
   function show(r){var x=LD146[key(r)];if(!x)return;var en=LANG==='en',b=box();b.innerHTML=W+'<p>'+(en?x[1]:x[0])+'<i>.</i><i>.</i><i>.</i></p><div class="bar" aria-hidden="true"><b></b></div>';
     var mn=document.getElementById('main');if(mn){var mr=mn.getBoundingClientRect();b.style.left=Math.max(0,mr.left)+'px';b.style.right=Math.max(0,window.innerWidth-mr.right)+'px';}
     requestAnimationFrame(function(){b.classList.add('on');});}
-  function start(r){hide();route=r;if(!LD146[r])return;if(document.getElementById('splash')){showT=setTimeout(function(){route='';if(cur()===r)start(r);},300);return;}t0=Date.now();okN=0;
-    showT=setTimeout(function(){if(cur()!==r)return;if(busy(r))show(r);},250);
-    poll=setInterval(function(){if(cur()!==r){hide();return;}if(!busy(r)){okN++;if(okN>=2)hide();}else okN=0;if(Date.now()-t0>3500)hide();},150);}
+  /* 아래 탭 4곳(로그북·지도·모임·내 정보)은 옮길 때마다 로딩 화면을 잠깐(최소 0.6초) 보여 주어 화면이 바뀌는 과정을 가려 줌 */
+  var ALW={log:1,map:1,community:1,profile:1},MIN=600;
+  function sig(){var v=document.querySelector('#main .view');if(!v)return '';var a=[Math.round(v.scrollHeight)],c=v.children;for(var i=0;i<c.length&&i<40;i++){a.push(c[i].offsetTop,c[i].offsetHeight);}return a.join(',');}
+  function start(r){hide();route=r;if(!LD146[r])return;if(document.getElementById('splash')){showT=setTimeout(function(){route='';if(cur()===r)start(r);},300);return;}t0=Date.now();okN=0;var al=!!ALW[r],ls='';
+    if(al)show(r);else showT=setTimeout(function(){if(cur()!==r)return;if(busy(r))show(r);},250);
+    poll=setInterval(function(){if(cur()!==r){hide();return;}var ok=!busy(r);if(al){var g=sig();if(g!==ls){ls=g;ok=false;}}if(ok){okN++;if(okN>=2&&(!al||Date.now()-t0>=MIN))hide();}else okN=0;if(Date.now()-t0>(r==='map'?1800:3500))hide();},150);}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#tabbar a[href]');if(!a)return;var r=(a.getAttribute('href')||'').slice(1);if(ALW[r]&&r!==cur()&&!document.getElementById('splash'))show(r);},true);
   var _a=after;after=function(){_a();var r=cur();if(r!==route)start(r);};
   window.addEventListener('hashchange',function(){var r=cur();if(r!==route)start(r);});
 })();
