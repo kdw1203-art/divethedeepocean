@@ -121,7 +121,7 @@ if(BE.on){
     if(id==='login')return BE.sb.auth.signInWithPassword({email:v.email,password:BE._pw}).then(function(r){BE._pw=null;if(r.error)throw r.error;try{if(v.keep)localStorage.removeItem('dtdo.sessOnly');else{localStorage.setItem('dtdo.sessOnly','1');sessionStorage.setItem('dtdo.alive','1');}}catch(e){}var go=state.after||'profile';state.after=null;return go;});
     return _sub(id,v);};
   BE.sb.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY')location.hash='#newpw';});
-  try{if(localStorage.getItem('dtdo.sessOnly')&&!sessionStorage.getItem('dtdo.alive')){localStorage.removeItem('dtdo.sessOnly');BE.sb.auth.signOut();}}catch(e){}
+  try{if(localStorage.getItem('dtdo.sessOnly')&&localStorage.getItem('dtdo.keep150')&&!sessionStorage.getItem('dtdo.alive')){localStorage.removeItem('dtdo.sessOnly');BE.sb.auth.signOut();}}catch(e){}
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')BE.sb.auth.getSession();});
 }
 needLogin=function(msg){toast(msg||'먼저 로그인해 주세요');var h=(location.hash||'#home').slice(1);if(h!=='login')state.after=h;location.hash='#login';return Promise.reject('login');};
