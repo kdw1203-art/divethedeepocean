@@ -279,9 +279,9 @@ var _after137m=after;after=function(){_after137m();if(cur()==='map'){mapTidy137(
   var IDS={home:['eduHome','mtRm','adHome','hello94'],log:['i6Rep','lxBox','anBox'],spot:['spX','spMine','adSpot','spRep','spEmg','spBio','sc129'],community:['kGuide'],profile:['miAsk','icPanel','cc2','lkPanel','insPanel','myDivers','actBox','safePanel'],map:['regBox','mapLg']};
   var H={};try{H=JSON.parse(localStorage.getItem('dtdo.gh137')||'{}')||{};}catch(e){H={};}
   /* 처음 방문이라 높이를 모를 때 쓰는 기본값 (휴대폰 기준) */
-  if(window.innerWidth<=860){H.log=H.log||{};if(!H.log.i6Rep)H.log.i6Rep=416;}
+  /* (예전: 처음 방문이면 리포트 카드 자리로 416px를 무조건 비워 둠 → 리포트가 없는 사람은 3.5초 뒤 화면 전체가 위로 튐) 실제로 본 적 있는 높이만 씀 */
   function route(){return document.body.getAttribute('data-r137')||'';}
-  function remember(){var v0=document.querySelector('#main .view > .vh');/* 화면을 막 그린 직후의 높이는 버튼이 옮겨지기 전이라 크게 잡힘 → 2.5초 지난 뒤 높이만 기억 */if(v0&&Date.now()-(remember.at||0)<2500)v0=null;if(v0){var hk='vh:'+(location.hash||'#home');var hh=Math.round(v0.getBoundingClientRect().height);if(hh>20&&!v0.dataset.vhm137){H[hk]=hh;try{localStorage.setItem('dtdo.gh137',JSON.stringify(H));}catch(e){}}}var r=route(),L=IDS[r];if(!L)return;var v=document.querySelector('#main .view');if(!v)return;H[r]=H[r]||{};L.forEach(function(id){var e=document.getElementById(id);if(e&&v.contains(e)&&!e.classList.contains('ghost137')){var h=e.getBoundingClientRect().height;if(h>8)H[r][id]=Math.round(h);}});try{localStorage.setItem('dtdo.gh137',JSON.stringify(H));}catch(e){}}
+  function remember(fin){var v0=document.querySelector('#main .view > .vh');/* 화면을 막 그린 직후의 높이는 버튼이 옮겨지기 전이라 크게 잡힘 → 2.5초 지난 뒤 높이만 기억 */if(v0&&Date.now()-(remember.at||0)<2500)v0=null;if(v0){var hk='vh:'+(location.hash||'#home');var hh=Math.round(v0.getBoundingClientRect().height);if(hh>20&&!v0.dataset.vhm137){H[hk]=hh;try{localStorage.setItem('dtdo.gh137',JSON.stringify(H));}catch(e){}}}var r=route(),L=IDS[r];if(!L)return;var v=document.querySelector('#main .view');if(!v)return;H[r]=H[r]||{};L.forEach(function(id){var e=document.getElementById(id);if(e&&v.contains(e)&&!e.classList.contains('ghost137')){var h=e.getBoundingClientRect().height;if(h>8)H[r][id]=Math.round(h);}else if(fin===true&&!e)delete H[r][id];/* 다 그려진 뒤에도 없는 칸은 다음부터 자리를 맡지 않음 */});try{localStorage.setItem('dtdo.gh137',JSON.stringify(H));}catch(e){}}
   function ghosts(){var vh=document.querySelector('#main .view > .vh'),hk='vh:'+(location.hash||'#home');if(vh&&H[hk]&&window.innerWidth<=860){vh.style.minHeight=H[hk]+'px';vh.dataset.vhm137=1;setTimeout(function(){if(vh.isConnected){vh.style.minHeight='';delete vh.dataset.vhm137;}},4000);}var r=route(),L=IDS[r],M=H[r];if(!L||!M)return;var v=document.querySelector('#main .view');if(!v||v._gh137)return;v._gh137=1;var any=false;
     L.forEach(function(id){if(!M[id]||document.getElementById(id))return;var g=document.createElement('div');g.className='ghost137';g.dataset.for=id;g.style.height=M[id]+'px';g.setAttribute('aria-hidden','true');var ref=null;
       /* 같은 순서값으로 같은 자리에 */
@@ -290,14 +290,14 @@ var _after137m=after;after=function(){_after137m();if(cur()==='map'){mapTidy137(
     var mo=new MutationObserver(function(){[].forEach.call(v.querySelectorAll(':scope > .ghost137'),function(g){if(document.getElementById(g.dataset.for))g.remove();});if(!v.querySelector(':scope > .ghost137'))mo.disconnect();});
     mo.observe(v,{childList:true});setTimeout(function(){mo.disconnect();[].forEach.call(v.querySelectorAll(':scope > .ghost137'),function(g){g.remove();});},r==='profile'?8000:3500);}
   var st=document.createElement('style');st.textContent='.ghost137{visibility:hidden;pointer-events:none;margin:0!important;padding:0!important;border:0!important}';document.head.appendChild(st);
-  var _a=after;after=function(){_a();remember.at=Date.now();try{ghosts();}catch(e){}[600,1500,3000,5000].forEach(function(ms){setTimeout(remember,ms);});};
+  var _a=after;after=function(){_a();remember.at=Date.now();try{ghosts();}catch(e){}[600,1500,3000].forEach(function(ms){setTimeout(remember,ms);});setTimeout(function(){remember(true);},5000);};
   window.addEventListener('scroll',function(){clearTimeout(remember.t);remember.t=setTimeout(remember,400);},{passive:true});
 })();
 /* 로그북 요약 카드: 올해 · 배지 줄을 다시 그릴 때 바로 넣어 두기 (카드 높이가 줄었다 늘어나지 않게) */
 var _lt137c=logTidy137;logTidy137=function(){_lt137c();var S=document.querySelector('#main .view > .stats');if(!S)return;var w=S.querySelector(':scope > .lgx137');if(!logTidy137.c){try{logTidy137.c=localStorage.getItem('dtdo.lgx137')||'';}catch(e){}}if(w&&w.children.length){if(logTidy137.c!==w.innerHTML){logTidy137.c=w.innerHTML;try{localStorage.setItem('dtdo.lgx137',w.innerHTML);}catch(e){}}}else if(logTidy137.c&&!w){w=document.createElement('div');w.className='lgx137';w.innerHTML=logTidy137.c;S.appendChild(w);S.classList.add('lgs137');}};
 
 /* 16) 내 정보: 요약 카드(이름 · 기록한 다이브 · 저장한 포인트 · 장비 · 본 생물)는 다이버 카드와 겹쳐서 다이버 카드 안으로 합침 */
-function pfDcard137(){if(cur()!=='profile')return;var v=document.querySelector('#main .view');if(!v)return;var dc=v.querySelector('.kvp .dcard'),sum=v.querySelector(':scope > .cols:has(.stats) > .panel:first-child')||v.querySelector('.pfsum137 > .panel:first-child');if(!dc||!sum)return;
+function pfDcard137(){if(cur()!=='profile')return;var v=document.querySelector('#main .view');if(!v)return;var dc=v.querySelector('.kvp .dcard'),sum=(function(){var c=[].filter.call(v.children,function(e){return e.classList.contains('cols')&&e.querySelector('.stats');})[0];return c&&c.querySelector(':scope > .panel:first-child');})()||v.querySelector('.pfsum137 > .panel:first-child');if(!dc||!sum)return;
   var S=[].map.call(sum.querySelectorAll('.stat'),function(s){var k=s.querySelector('small'),b=s.querySelector('b');return [k?k.textContent.trim():'',b?b.textContent.trim():''];}).filter(function(x){return x[0]&&!/기록한 다이브|Logged dives/.test(x[0]);});
   if(!S.length)return;var g=dc.querySelector('.dcx137');if(!g){g=document.createElement('div');g.className='dcx137';var base=[].filter.call(dc.children,function(c){return c.style&&/grid/.test(c.style.display);})[0];if(base)base.after(g);else dc.appendChild(g);}
   var NM={'저장한 포인트':'저장한 곳'};var h=S.map(function(x){return '<div><div class="k">'+esc(NM[x[0]]||x[0])+'</div><b>'+esc(x[1])+'</b></div>';}).join('');if(g.innerHTML!==h)g.innerHTML=h;
@@ -352,7 +352,7 @@ function hrWrap137(root){[].forEach.call((root||document).querySelectorAll('.hrb
 var _ms137=monthShow;monthShow=function(i,auto){var hb=document.getElementById('hbundle'),prev=state.mIdx,keep=state.seaSid;
   _ms137(i);
   if(typeof MR!=='undefined'){MR.i=state.mIdx;MR.t=Date.now()+(auto?2000:0);/* 자동은 약 7초마다 */if(!auto)MR.hold=Date.now()+10000;}
-  if(hb&&prev!=null&&state.mIdx!==prev){var on=hb.querySelector('.mslide.on');if(on){var n2=hb.querySelectorAll('.mtabs [data-mt]').length||12,fw=((state.mIdx-prev)%n2+n2)%n2<=n2/2;on.classList.remove('inR137','inL137');void on.offsetWidth;on.classList.add(fw?'inR137':'inL137');}}};
+  if(hb&&prev!=null&&state.mIdx!==prev){var on=hb.querySelector('.mslide.on');if(on){var n2=hb.querySelectorAll('.mtabs [data-mt]').length||12,fw=((state.mIdx-prev)%n2+n2)%n2<=n2/2;on.classList.remove('inR137','inL137');requestAnimationFrame(function(){on.classList.add(fw?'inR137':'inL137');});}}};
 /* 24) 자동으로 넘어갈 때도 아래 바다 날씨가 카드와 함께 바뀌게 (한 번 불러온 바다는 기억해 두어서 다시 받지 않음)
    - 시간별 예보를 펼쳐 보고 있거나, 카드 윗부분이 화면 밖으로 올라가 날씨를 읽는 중이면 자동 넘김을 잠시 쉼
    - 날씨가 바뀌는 동안 칸 높이를 잠깐 붙잡아 아래 내용이 튀지 않게 */

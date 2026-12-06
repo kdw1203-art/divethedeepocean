@@ -17,7 +17,10 @@ function mrMark(){var b=document.getElementById('hbundle');if(!b)return;[].forEa
   clearTimeout(MR.w);MR.w=setTimeout(function(){var sl=b.querySelectorAll('.mslide')[MR.i],s=sl&&spot(sl.dataset.sid);if(s&&MR.sea!==s.id){MR.sea=s.id;state.sel=s.id;seaToday(s);}},600);}
 function mrSetup(){if(cur()!=='home')return;var old=document.getElementById('hbundle'),i0=MR.i==null?new Date().getMonth():MR.i;
   if(!old){var a=document.querySelector('#main .cols>a.panel[href^="#spot-"]');if(!a)return;var cols=a.parentNode;a.remove();if(cols.children.length===1)cols.style.display='block';var w=document.createElement('div');w.innerHTML=mrecHtml();var hb=w.firstChild;cols.before(hb);var sea=document.getElementById('seaToday');if(sea){hb.appendChild(sea);}}
-  var tr=document.querySelector('#hbundle .mtrack');if(!tr||tr.dataset.on)return;tr.dataset.on=1;MR.sea=null;MR.ready=0;MR.t=Date.now();(function go(k){if(tr.clientWidth||k>20){mrGo(i0,false);setTimeout(function(){MR.ready=1;},300);}else requestAnimationFrame(function(){go(k+1);});})(0);
+  var tr=document.querySelector('#hbundle .mtrack');if(!tr||tr.dataset.on)return;tr.dataset.on=1;MR.sea=null;MR.ready=0;MR.t=Date.now();(function(){var done=0,start=function(){if(done)return;done=1;mrGo(i0,false);setTimeout(function(){MR.ready=1;},300);};
+    /* 예전: 화면이 그려질 때까지 매 프레임 너비를 재며 기다림 → 그때마다 화면 전체 배치를 강제로 다시 계산해 첫 화면이 느려짐. 크기가 정해지면 알려 주는 방식으로 바꿈 */
+    if(window.ResizeObserver){var ro=new ResizeObserver(function(en){if(en[0]&&en[0].contentRect.width>0){ro.disconnect();start();}});ro.observe(tr);setTimeout(function(){ro.disconnect();start();},1500);}
+    else setTimeout(start,60);})();
   var se;tr.addEventListener('scroll',function(){if(!MR.ready)return;clearTimeout(se);se=setTimeout(function(){var i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(i!==MR.i){MR.i=i;mrMark();}},120);},{passive:true});
   ['pointerdown','touchstart','wheel','focusin'].forEach(function(ev){tr.addEventListener(ev,function(){MR.hold=Date.now()+8000;var bar=document.querySelector('#hbundle .mbar i');if(bar)bar.classList.remove('run');},{passive:true});});
   tr.addEventListener('mouseenter',function(){MR.hover=1;});tr.addEventListener('mouseleave',function(){MR.hover=0;});

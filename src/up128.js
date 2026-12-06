@@ -276,7 +276,11 @@ function spotArea128(s,en){if(!s)return '';var a=AREA128[s.id];if(a)return en?a[
   var nm=String(s.name),m=nm.match(/\(([^)]+)\)/);var f=nm.replace(/\(.*\)/,'').trim().split(/[ ·]/)[0];if(f===s.country||nm.indexOf(s.country)===0)f=nm.replace(s.country,'').replace(/\(.*\)/,'').trim().split(/[ ·]/)[0]||f;return f||nm;}
 function ctyName128(c,en){return en&&typeof EN_D==='object'&&EN_D[c]&&EN_D[c].length>3?EN_D[c]:c;}
 function spotKey128(s){var en=typeof LANG!=='undefined'&&LANG==='en',nm=en&&typeof EN==='object'&&EN[s.id]?EN[s.id]:s.name;return [s.country==='대한민국'?'':ctyName128(s.country,en)||'~',spotArea128(s,en),nm||''];}
-function spotCmp128(a,b){if(!a||!b)return a?-1:b?1:0;if(a.id==='home')return -1;if(b.id==='home')return 1;var A=spotKey128(a),B=spotKey128(b),loc=(typeof LANG!=='undefined'&&LANG==='en')?'en':'ko';for(var i=0;i<3;i++){var c=String(A[i]).localeCompare(String(B[i]),loc,{sensitivity:'base',numeric:true});if(c)return c;}return 0;}
+var SC128={};function spotCmp128(a,b){if(!a||!b)return a?-1:b?1:0;if(a.id==='home')return -1;if(b.id==='home')return 1;var loc=(typeof LANG!=='undefined'&&LANG==='en')?'en':'ko';
+  /* 정렬 기준과 비교기를 한 번만 만들어 씀 (예전: 비교할 때마다 이름을 다시 계산하고 localeCompare를 새로 설정해 느렸음) */
+  var C=SC128[loc],now=Date.now();if(!C||now-C.t>1500)C=SC128[loc]={t:now,co:(C&&C.co)||((window.Intl&&Intl.Collator)?new Intl.Collator(loc,{sensitivity:'base',numeric:true}):null),k:{}};/* 이름(영문 사전 포함)이 바뀔 수 있어 정렬 한 번 동안만 기억 */
+  var A=C.k[a.id]||(C.k[a.id]=spotKey128(a).map(String)),B=C.k[b.id]||(C.k[b.id]=spotKey128(b).map(String));
+  for(var i=0;i<3;i++){var c=C.co?C.co.compare(A[i],B[i]):A[i].localeCompare(B[i],loc);if(c)return c;}return 0;}
 if(typeof EN_D==='object'){var EC128={"온두라스": "Honduras", "쿠바": "Cuba", "도미니카 연방": "Dominica", "세인트루시아": "Saint Lucia", "그레나다": "Grenada", "콜롬비아": "Colombia", "파나마": "Panama", "아르헨티나": "Argentina", "동티모르": "Timor-Leste", "인도": "India", "바누아투": "Vanuatu", "솔로몬 제도": "Solomon Islands", "쿡 제도": "Cook Islands", "크로아티아": "Croatia", "키프로스": "Cyprus", "이탈리아": "Italy", "포르투갈": "Portugal", "노르웨이": "Norway", "요르단": "Jordan", "지부티": "Djibouti", "카보베르데": "Cape Verde", "케냐": "Kenya", "마다가스카르": "Madagascar", "남극": "Antarctica"};for(var k8 in EC128)if(!EN_D[k8])EN_D[k8]=EC128[k8];}
 try{SPOTS.sort(spotCmp128);}catch(e){}
 if(typeof EN_D==='object')EN_D['추천 포인트 '+SPOTS.length+'곳과 다이빙 센터 7,700여 곳']=SPOTS.length+' featured spots and about 7,700 dive centers';
@@ -451,7 +455,7 @@ window.addEventListener('hashchange',ghostEnd128);
  'details>summary{transition:color .15s}details[open]>summary{color:var(--sea)}'+
  '.chip[aria-pressed="true"],.chip.on{animation:chipon8 .22s ease}@keyframes chipon8{50%{transform:scale(1.06)}}'+
  '}';document.head.appendChild(st);})();
-var _after128E=after,navE8='';after=function(){_after128E();var h=location.hash;if(h!==navE8){navE8=h;var v=document.querySelector('#main > .view');if(v&&!GH8){v.classList.remove('enter8');void v.offsetWidth;v.classList.add('enter8');setTimeout(function(){v.classList.remove('enter8');},400);}}};
+var _after128E=after,navE8='';after=function(){_after128E();var h=location.hash;if(h!==navE8){navE8=h;var v=document.querySelector('#main > .view');if(v&&!GH8){v.classList.add('enter8');setTimeout(function(){v.classList.remove('enter8');},400);}/* 새 화면은 매번 새로 만들어지므로 강제 배치 계산(offsetWidth) 없이 바로 애니메이션 */}};
 
 /* ---------- 오늘의 컨디션: 로그 · 장비 · 바다로 더 다양하게 ---------- */
 function E8(k,e){return typeof LANG!=='undefined'&&LANG==='en'?e:k;}

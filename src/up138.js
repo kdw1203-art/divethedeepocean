@@ -65,7 +65,7 @@ var _after138h=after;after=function(){_after138h();var c=cur();if(c==='home'){tr
 (function(){var st=document.createElement('style');st.textContent='body #main .view > #sea138{order:0!important}#sea138{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 14px!important;min-height:52px;order:0}#sea138 .s138l{flex:1 1 200px;min-width:0;color:inherit;text-decoration:none;font-size:14px;line-height:1.45}#sea138 .s138l .mut{color:var(--sub)}#sea138 .s138g{flex:none;height:32px;font-size:12.5px}#sea138 .s138n{flex:1 1 100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#sea138 .s138n::-webkit-scrollbar{display:none}#sea138 .s138n .chip{flex:none;font-size:12.5px;height:30px}#sea138 .s138n .mut{color:var(--sub);font-size:11.5px}.s138s{font-weight:700;white-space:nowrap}.s138s{background:none!important}#sea138 .s138s.s138g1{color:#2f9e6a}#sea138 .s138s.s138g2{color:#7fae1f}#sea138 .s138s.s138g3{color:#d48f22}#sea138 .s138s.s138g4{color:#e5484d}';document.head.appendChild(st);})();
 
 /* 8) 홈 화면 편집: 칸 순서 바꾸기 · 숨기기 (이 기기에 저장). 광고 칸은 편집 대상이 아님 */
-var HOME138=[['map','지도','Map',function(v){return v.querySelector(':scope > .panel:has(.wmap), :scope > .panel:has(#homemap)');}],
+var HOME138=[['map','지도','Map',function(v){return [].filter.call(v.children,function(e){return e.classList.contains('panel')&&e.querySelector('.wmap,#homemap');})[0]||null;/* :has()는 오래된 브라우저에서 오류가 나서 직접 찾음 */}],
   ['cats','바로가기','Shortcuts',function(v){return v.querySelector(':scope > .cats');}],
   ['meet','다가오는 모임','Upcoming meetups',function(v){return v.querySelector(':scope > #mtRm');}],
   ['month','달마다 가기 좋은 바다 · 바다 날씨','Monthly picks · sea weather',function(v){return v.querySelector(':scope > #hbundle');}],
