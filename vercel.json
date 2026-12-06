@@ -158,6 +158,22 @@
   {
    "source": "/guide/:id",
    "destination": "/guide/:id.html"
+  },
+  {
+   "source": "/dive",
+   "destination": "/dive/index.html"
+  },
+  {
+   "source": "/en/dive",
+   "destination": "/en/dive/index.html"
+  },
+  {
+   "source": "/dive/:id",
+   "destination": "/dive/:id.html"
+  },
+  {
+   "source": "/en/dive/:id",
+   "destination": "/en/dive/:id.html"
   }
  ]
 }
