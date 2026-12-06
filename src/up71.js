@@ -6,7 +6,7 @@
  '@media print{body.lpmode *{visibility:hidden!important}body.lpmode #lpWrap,body.lpmode #lpWrap *{visibility:visible!important}body.lpmode #lpWrap{position:absolute;left:0;top:0;width:100%}body.lpmode .lpbar{display:none!important}body.lpmode{background:#fff!important}.lpgrid{gap:8px}@page{size:A4;margin:12mm}}';document.head.appendChild(st);})();
 state.lp={y:'all',only:0,col:2};
 function lpLoad(){if(state.lpD||!BE.user)return;state.lpD='…';Promise.all([
-  BE.sb.from('dive_logs').select('id,dive_date,start_at,site,max_depth,avg_depth,minutes,water_temp,bar_start,bar_end,tank_l,gas_o2,buddy,notes,profile,entry,weight_kg,suit,device,kind').eq('owner',BE.user.id).order('dive_date',{ascending:true}).order('id',{ascending:true}).limit(2000),
+  allRows152(function(){return BE.sb.from('dive_logs').select('id,dive_date,start_at,site,max_depth,avg_depth,minutes,water_temp,bar_start,bar_end,tank_l,gas_o2,buddy,notes,profile,entry,weight_kg,suit,device,kind').eq('owner',BE.user.id).order('dive_date',{ascending:true}).order('id',{ascending:true});}),
   BE.sb.from('dive_signs').select('log_id,signer_name,signer_role,signer_cert,signature,stamp,stamp_label,signed_at').not('signed_at','is',null).order('signed_at')]).then(function(a){
   if(a[0].error){state.lpD=null;return toast('기록을 불러오지 못했어요');}var S={};(a[1].data||[]).forEach(function(x){(S[x.log_id]=S[x.log_id]||[]).push(x);});state.lpD={L:a[0].data||[],S:S};if(cur()==='logprint')rerender();});}
 function lpSvg(p){if(!p||p.length<2)return '';var T=p[p.length-1][0]||1,D=Math.max.apply(null,p.map(function(x){return x[1]||0;}))||1,W=400,H=64;var pts=p.map(function(x){return (x[0]/T*W).toFixed(1)+','+((x[1]||0)/D*(H-8)+2).toFixed(1);}).join(' ');

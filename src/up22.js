@@ -1,6 +1,6 @@
 /* ===== 지도 찾기 버튼·결과, 사진 캐시 갱신, 빈 사진 자리 ===== */
 /* 사진 목록은 브라우저가 일주일 저장하던 주소라, 버전 표시를 붙여 새로 받게 함 */
-(function(){var V_='20261115b',_f=window.fetch.bind(window);window.fetch=function(u,o){if(typeof u==='string'&&/^\/assets\/media\/(media|life)\.json$/.test(u))u+='?v='+V_;return _f(u,o);};})();
+(function(){var V_='20261206a',_f=window.fetch.bind(window);window.fetch=function(u,o){if(typeof u==='string'&&/^\/assets\/media\/(media|life)\.json$/.test(u))u+='?v='+V_;return _f(u,o);};})();
 (function(){var w="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40' viewBox='0 0 160 40'%3E%3Cpath d='M0 20 Q20 8 40 20 T80 20 T120 20 T160 20' fill='none' stroke='white' stroke-opacity='.22' stroke-width='2'/%3E%3C/svg%3E\")";
   var st=document.createElement('style');st.textContent='.ph1>div[style^="height:100%"]{position:relative;background-image:'+w+',linear-gradient(160deg,rgba(255,255,255,.08),rgba(0,0,0,.25))!important;background-size:160px 40px,100% 100%;background-repeat:repeat,no-repeat}.ph1>div[style^="height:100%"]::after{content:"대표 사진 준비 중";position:absolute;right:10px;bottom:8px;font-size:11px;color:rgba(255,255,255,.8)}.mapfind{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:end}.mapres{margin:8px 0 0}';document.head.appendChild(st);})();
 var _map22=V.map;V.map=function(a){var h=_map22(a),q=(state.mapq||'').trim(),ids=[],re=/<a class="lcard" href="#spot-([a-z0-9-]+)"/g,m;while((m=re.exec(h)))ids.push(m[1]);

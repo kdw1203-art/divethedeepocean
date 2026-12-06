@@ -76,7 +76,7 @@ function impSave16(L,e){var I=state.imp;
 
 /* 로그 목록: 수심 곡선 보기 */
 state.profIds=null;
-function profIdsLoad(){if(!BE.on||!BE.user||profIdsLoad.b)return;profIdsLoad.b=1;BE.sb.from('dive_logs').select('id').eq('owner',BE.user.id).not('profile','is',null).limit(1000).then(function(r){profIdsLoad.b=0;state.profIds={};(r.data||[]).forEach(function(x){state.profIds[x.id]=1;});if(cur()==='log')rerender();});}
+function profIdsLoad(){if(!BE.on||!BE.user||profIdsLoad.b)return;profIdsLoad.b=1;allRows152(function(){return BE.sb.from('dive_logs').select('id').eq('owner',BE.user.id).not('profile','is',null);}).then(function(r){profIdsLoad.b=0;state.profIds={};(r.data||[]).forEach(function(x){state.profIds[x.id]=1;});if(cur()==='log')rerender();});}
 var _log16=V.log;V.log=function(){var h=_log16();if(BE.user&&!state.profIds)profIdsLoad();var P=state.profIds||{};
   h=h.replace(/<button class="chip" type="button" data-ledit="(\d+)">고치기<\/button>/g,function(m,id){return (P[id]?'<button class="chip" type="button" data-lprof="'+id+'">곡선</button>':'')+m;});
   return h.replace('기록 가져오기','기록 가져오기 <span class="tag ok">미리 보기 · 포인트 자동 연결</span>');};

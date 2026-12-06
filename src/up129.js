@@ -5,7 +5,7 @@ function wn129(n){return (+n||0).toLocaleString('ko-KR');}
 /* ---------- 1) 올해 다이빙 결산 (#year) ---------- */
 function yrData129(cb){
   if(BE.on&&BE.user){if(state.yr129)return cb(state.yr129);
-    BE.sb.from('dive_logs').select('id,dive_date,site,spot,minutes,max_depth,water_temp,species,buddy,discipline').eq('owner',BE.user.id).order('dive_date').limit(3000).then(function(r){state.yr129=(r.data||[]).map(function(l){return {date:l.dive_date||'',site:l.site||'',spot:l.spot||'',min:+l.minutes||0,dep:+l.max_depth||0,temp:l.water_temp!=null?+l.water_temp:null,sp:l.species||[],buddy:l.buddy||''};});cb(state.yr129);});return;}
+    allRows152(function(){return BE.sb.from('dive_logs').select('id,dive_date,site,spot,minutes,max_depth,water_temp,species,buddy,discipline').eq('owner',BE.user.id).order('dive_date');}).then(function(r){state.yr129=(r.data||[]).map(function(l){return {date:l.dive_date||'',site:l.site||'',spot:l.spot||'',min:+l.minutes||0,dep:+l.max_depth||0,temp:l.water_temp!=null?+l.water_temp:null,sp:l.species||[],buddy:l.buddy||''};});cb(state.yr129);});return;}
   cb((state.userLogs||[]).map(function(l){return {date:l.date||l.dive_date||'',site:l.site||'',spot:l.spot||'',min:+(l.time||l.minutes)||0,dep:+(l.depth||l.max_depth)||0,temp:null,sp:l.species||[],buddy:l.buddy||''};}));}
 function yrStat129(A,yr){var Y=A.filter(function(l){return String(l.date).slice(0,4)===String(yr);});if(!Y.length)return null;
   var before={};A.forEach(function(l){if(String(l.date).slice(0,4)<String(yr)){if(l.spot)before['s:'+l.spot]=1;if(l.site)before['n:'+l.site]=1;}});
