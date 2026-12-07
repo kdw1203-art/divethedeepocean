@@ -49,3 +49,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   if(!state.noMarine154)s=s.or('marine.is.null,marine.eq.1');
   if(g>=0)s=s.eq('grp',g);q=q.toLowerCase().replace(/[%_,()*\\]/g,' ').trim();if(q){var qc=q.replace(/\s/g,'');s=/^[ㄱ-ㅎ]+$/.test(qc)?s.ilike('cho','%'+qc+'%'):s.ilike('search','%'+q+'%');}
   return s.then(function(r){if(r.error&&!state.noAbout&&/about/.test(r.error.message||'')){state.noAbout=true;return BE.species(q,g,page,per);}if(r.error&&!state.noMarine154&&/marine/.test(r.error.message||'')){state.noMarine154=true;return BE.species(q,g,page,per);}return r;});};})();
+/* 영어 화면: 바뀐 도감 문구 */
+(function(){var _a=after;after=function(){_a();if(LANG!=='en'||cur()!=='life')return;var fix=function(){var p=document.querySelector('#main .vh p');if(p){var m=/^사진 도감 (\d+)종/.exec(p.textContent);if(m)p.textContent=m[1]+' species with photos · where to see them · what you\'ve seen';}
+  var w=document.querySelector('#dexBox [data-dexg="whale"]');if(w)w.textContent='Marine mammals';var o=document.querySelector('#dexBox [data-dexg="other"]');if(o)o.textContent='Other life';};fix();setTimeout(fix,500);};})();
