@@ -8,6 +8,12 @@ on:
       only:
         description: '쉼표로 구분한 포인트 id만 (비우면 전체)'
         default: ''
+      resume:
+        description: '오늘 이미 모은 생물·수온은 건너뛰기 (1)'
+        default: ''
+      places_min:
+        description: '숙소·난파선 수집에 쓸 최대 분'
+        default: '35'
 permissions:
   contents: write
 jobs:
@@ -26,6 +32,8 @@ jobs:
         timeout-minutes: 110
         env:
           ONLY: ${{ github.event.inputs.only }}
+          RESUME: ${{ github.event.inputs.resume }}
+          PLACES_MIN: ${{ github.event.inputs.places_min }}
       - name: 바뀐 자료 저장
         if: always()
         run: |

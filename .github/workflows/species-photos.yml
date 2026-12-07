@@ -1,0 +1,29 @@
+# 도감 사진 채우기 (CC BY / CC BY-SA / CC0 관찰 사진만). 매주 월요일 + 수동. 한 번에 약 95분, 이어서 진행.
+name: species-photos
+on:
+  schedule:
+    - cron: '41 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/species_photos.py
+        timeout-minutes: 100
+        continue-on-error: true
+      - name: 저장
+        if: always()
+        run: |
+          git add assets/sp_obs_photo.json || true
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "species-photos-bot"
+          git config user.email "species-photos-bot@users.noreply.github.com"
+          git commit -m "도감 사진 연결 (iNaturalist CC 사진)"
+          git pull --rebase && git push

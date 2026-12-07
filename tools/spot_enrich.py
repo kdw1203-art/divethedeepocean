@@ -40,6 +40,15 @@ for name, g in GROUPS:
         if t.get('name', '').lower() == name.lower() and t.get('rank') != 'species':
             GID[t['id']] = g; break
 print('taxon groups', len(GID), flush=True)
+# 민물고기는 빼기 (해안 포인트 반경에 강·저수지가 걸리는 경우)
+FRESH = ['Cypriniformes', 'Siluriformes', 'Characiformes', 'Gymnotiformes', 'Osteoglossiformes', 'Esociformes', 'Percopsiformes', 'Lepisosteiformes', 'Amiiformes', 'Polypteriformes',
+         'Cichlidae', 'Centrarchidae', 'Percidae', 'Salmonidae', 'Poeciliidae', 'Osphronemidae', 'Channidae', 'Odontobutidae', 'Gasterosteidae', 'Cyprinodontidae', 'Rhinogobius', 'Tridentiger', 'Adrianichthyidae', 'Synbranchidae']
+EXCL = set()
+for name in FRESH:
+    d = get('https://api.inaturalist.org/v1/taxa?' + urllib.parse.urlencode({'q': name, 'per_page': 10}))
+    for t in (d or {}).get('results', []):
+        if t.get('name', '').lower() == name.lower(): EXCL.add(t['id']); break
+print('freshwater groups excluded', len(EXCL), flush=True)
 TAXA = ','.join(str(i) for i in GID)
 
 def life(s):
@@ -54,7 +63,7 @@ def life(s):
                 t = r.get('taxon') or {}
                 anc = set(t.get('ancestor_ids') or [])
                 grp = next((GID[a] for a in anc if a in GID), None) or GID.get(t.get('id'))
-                if not grp: continue
+                if not grp or (anc & EXCL): continue
                 cn = t.get('preferred_common_name') or ''
                 ph = t.get('default_photo') or {}
                 top.append({'id': t.get('id'), 'sci': t.get('name'), 'ko': cn if HANGUL.search(cn) else '', 'en': '' if HANGUL.search(cn) else cn, 'n': r.get('count', 0), 'g': grp,
@@ -102,7 +111,7 @@ EP = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/
 def overpass(q):
     data = urllib.parse.urlencode({'data': '[out:json][timeout:170];' + q}).encode()
     for ep in EP:
-        d = get(ep, data=data, tries=2, timeout=200, sleep=3)
+        d = get(ep, data=data, tries=1, timeout=190, sleep=3)
         if d is not None: return d.get('elements', [])
     return None
 def pos(e): return (e.get('lat') or (e.get('center') or {}).get('lat'), e.get('lon') or (e.get('center') or {}).get('lon'))
@@ -129,21 +138,25 @@ def places(batch):
         res[s['id']] = {'stay': uniq(st)[:12], 'wrecks': uniq(wr)[:10], 'dive_stay': uniq(dv)[:15]}
     return res
 
-PL = {}
+PL = {}; t_pl = time.time(); BUDGET = float(os.environ.get('PLACES_MIN') or 35) * 60
 for i in range(0, len(SP), 8):
+    if os.environ.get('SKIPOSM') or time.time() - t_pl > BUDGET: break
     r = places(SP[i:i + 8]); print('places batch', i, 'ok' if r is not None else 'FAIL', flush=True)
     if r: PL.update(r)
 
 today = datetime.date.today().isoformat(); IDX = {}; BYT = {}
 for k, s in enumerate(SP):
     old = load(s['id']); new = dict(old); new['id'] = s['id']; new['v'] = 1
-    L = life(s)
-    if L is not None:
-        H = hist(s, L['radius_km'])
-        if H: L['months'] = H
-        new['life'] = L; new['life_at'] = today
-    T = sst(s)
-    if T is not None: new['sst'] = T; new['sst_at'] = today
+    if os.environ.get('RESUME') and old.get('life_at') == today and old.get('sst_at') == today:
+        L = None; T = None
+    else:
+        L = life(s)
+        if L is not None:
+            H = hist(s, L['radius_km'])
+            if H: L['months'] = H
+            new['life'] = L; new['life_at'] = today
+        T = sst(s)
+        if T is not None: new['sst'] = T; new['sst_at'] = today
     if s['id'] in PL: new.update(PL[s['id']]); new['osm_at'] = today
     json.dump(new, open(f"{OUT}/{s['id']}.json", 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     lf = new.get('life') or {}; m = [x for x in ((new.get('sst') or {}).get('months') or []) if x is not None]
