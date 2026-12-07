@@ -160,6 +160,14 @@
    "destination": "/guide/:id.html"
   },
   {
+   "source": "/see",
+   "destination": "/see/index.html"
+  },
+  {
+   "source": "/see/:id",
+   "destination": "/see/:id.html"
+  },
+  {
    "source": "/life",
    "destination": "/life/index.html"
   },

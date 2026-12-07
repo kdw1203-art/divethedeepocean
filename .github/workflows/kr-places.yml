@@ -39,3 +39,6 @@ jobs:
               git push
             fi
           fi
+      - name: 실패하면 관리자에게 알림
+        if: failure()
+        run: python3 tools/report_fail.py || true

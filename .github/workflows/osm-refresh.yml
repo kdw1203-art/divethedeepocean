@@ -36,3 +36,6 @@ jobs:
           git add assets/sites.json
           git commit -m "Monthly OSM refresh of dive centres"
           git push
+      - name: 실패하면 관리자에게 알림
+        if: failure()
+        run: python3 tools/report_fail.py || true

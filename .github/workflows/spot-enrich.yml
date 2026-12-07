@@ -43,3 +43,6 @@ jobs:
           git config user.email "spot-enrich-bot@users.noreply.github.com"
           git commit -m "포인트별 자료 갱신 (iNaturalist·Open-Meteo·OSM)"
           git pull --rebase && git push
+      - name: 실패하면 관리자에게 알림
+        if: failure()
+        run: python3 tools/report_fail.py || true

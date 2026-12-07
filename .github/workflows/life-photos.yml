@@ -22,3 +22,6 @@ jobs:
           git commit -m "생물 사진을 학명 기준으로 다시 받기 (iNaturalist, CC BY · BY-SA · CC0)"
           git pull --rebase
           git push
+      - name: 실패하면 관리자에게 알림
+        if: failure()
+        run: python3 tools/report_fail.py || true
