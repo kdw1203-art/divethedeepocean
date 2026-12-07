@@ -110,17 +110,17 @@ def sst(s):
 EP = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
 RR = [0]
 def overpass(q):
-    data = urllib.parse.urlencode({'data': '[out:json][timeout:75];' + q}).encode()
+    data = urllib.parse.urlencode({'data': '[out:json][timeout:50];' + q}).encode()
     for k in range(len(EP)):
         ep = EP[(RR[0] + k) % len(EP)]
-        d = get(ep, data=data, tries=1, timeout=90, sleep=1.5)
+        d = get(ep, data=data, tries=1, timeout=60, sleep=1.5)
         if d is not None and 'elements' in d:
             RR[0] = (RR[0] + k + 1) % len(EP); return d.get('elements', [])
     return None
 def pos(e): return (e.get('lat') or (e.get('center') or {}).get('lat'), e.get('lon') or (e.get('center') or {}).get('lon'))
 STAY = {'hotel': '호텔', 'resort': '리조트', 'guest_house': '게스트하우스', 'hostel': '호스텔', 'apartment': '레지던스', 'motel': '모텔', 'chalet': '펜션·샬레'}
 def places(batch):
-    q = '(' + ''.join('nwr(around:3000,%f,%f)["tourism"~"^(hotel|resort|guest_house|hostel|apartment|motel|chalet)$"]["name"];nwr(around:20000,%f,%f)["historic"="wreck"]["name"];nwr(around:25000,%f,%f)["tourism"~"^(hotel|resort|guest_house|hostel|apartment)$"]["name"~"div(e|ing|er)|scuba|다이빙|다이브|ダイビング|潜水|plong|tauch|buceo|selam",i];' % (s['lat'], s['lon'], s['lat'], s['lon'], s['lat'], s['lon']) for s in batch) + ');out center tags 600;'
+    q = '(' + ''.join('nwr(around:3000,%f,%f)["tourism"~"^(hotel|resort|guest_house|hostel|apartment|motel|chalet)$"]["name"];nwr(around:20000,%f,%f)["historic"="wreck"]["name"];' % (s['lat'], s['lon'], s['lat'], s['lon']) for s in batch) + ');out center tags 400;'
     E = overpass(q)
     if E is None: return None
     res = {}

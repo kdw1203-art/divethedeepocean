@@ -7,7 +7,7 @@ function sxGet153(id,cb){if(SX153.c[id]!==undefined){cb&&cb(SX153.c[id]);return;
   if(SX153.p[id]){SX153.p[id].push(cb);return;}SX153.p[id]=[cb];
   fetch('/assets/spotx/'+encodeURIComponent(id)+'.json').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(d){SX153.c[id]=d;var L=SX153.p[id]||[];delete SX153.p[id];L.forEach(function(f){f&&f(d);});});}
 /* 한국어 이름이 비어 있는 생물은 도감(species 표)에서 한 번에 채움 */
-function sxKo153(d,done){var top=((d&&d.life)||{}).top||[],need=top.filter(function(x){return !x.ko&&SX153.ko[x.sci]===undefined;}).map(function(x){return x.sci;});
+function sxKo153(d,done){if(LANG==='en'){done();return;}var top=((d&&d.life)||{}).top||[],need=top.filter(function(x){return !x.ko&&SX153.ko[x.sci]===undefined;}).map(function(x){return x.sci;});
   if(!need.length||!(typeof BE!=='undefined'&&BE.on&&BE.sb)){done();return;}
   need.forEach(function(s){SX153.ko[s]=null;});
   BE.sb.from('species').select('sci,ko').in('sci',need.slice(0,80)).not('ko','is',null).then(function(r){(r.data||[]).forEach(function(x){if(x.ko)SX153.ko[x.sci]=x.ko;});done();},done);}
@@ -20,11 +20,12 @@ function sxBars153(vals,fmt,col,lab){var mx=Math.max.apply(null,vals.filter(func
     return '<div class="sxc"><span class="sxv">'+(v==null?'–':fmt(v))+'</span><span class="sxbar" style="height:'+h+'%;background:'+(col?col(v):'var(--sea)')+'"></span><span class="sxm">'+M[i]+'</span></div>';}).join('')+'</div>';}
 function sxSuit153(t){if(t==null)return '';if(t>=28)return LANG==='en'?'3mm or rash guard':'3mm 또는 래시가드';if(t>=25)return LANG==='en'?'3–5mm':'3~5mm';if(t>=22)return '5mm';if(t>=18)return LANG==='en'?'7mm, hood':'7mm·후드';return LANG==='en'?'Drysuit or 7mm+ with hood/gloves':'드라이슈트 또는 7mm+후드·장갑';}
 function sxTcol153(t){return t>=28?'#E8833A':t>=25?'#F0B13B':t>=22?'#5BB98C':t>=18?'#3A9AD9':'#5562C9';}
+function sxNearRes153(s){return (DB.sites||[]).map(function(y){return y[3]===2?{name:y[2],en:'',kind:'resort',lat:y[0],lon:y[1],km:km(s.lat,s.lon,y[0],y[1]),osm:'s'+y[0]+','+y[1],site:1}:null;}).filter(function(o){return o&&o.km<=25;}).sort(function(a,b){return a.km-b.km;}).slice(0,10);}
 function sxPlace153(x,cat){var k=SXK153[x.kind]||['숙소','Lodging'];
   return '<div class="item sxp153"><span class="tx"><b>'+esc(LANG==='en'&&x.en?x.en:x.name)+'</b><span class="small">'+sxT153(k[0],k[1])+(x.stars?' · '+esc(x.stars)+(LANG==='en'?'★':'성'):'')+' · '+(x.km<1?Math.round(x.km*1000)+'m':(Math.round(x.km*10)/10)+'km')+'</span></span><span class="sxa">'+
     (x.web&&/^https?:\/\//.test(x.web)?'<a class="chip" href="'+esc(x.web)+'" target="_blank" rel="noopener nofollow">'+sxT153('웹사이트','Website')+'</a>':'')+
     (x.tel?'<a class="chip" href="tel:'+esc(String(x.tel).split(/[;,]/)[0].replace(/[^\d+]/g,''))+'">'+sxT153('전화','Call')+'</a>':'')+
-    '<a class="chip" href="https://www.google.com/maps/search/?api=1&query='+x.lat+','+x.lon+'" target="_blank" rel="noopener">'+sxT153('지도','Map')+'</a></span></div>';}
+    (x.site?'<a class="chip" href="#" data-site="'+x.lat+','+x.lon+'">'+sxT153('상세','Details')+'</a>':'')+'<a class="chip" href="https://www.google.com/maps/search/?api=1&query='+x.lat+','+x.lon+'" target="_blank" rel="noopener">'+sxT153('지도','Map')+'</a></span></div>';}
 function sxHtml153(s,d){if(!d)return '';var out='',L=d.life,T=d.sst;
   if(L&&L.top&&L.top.length){var gs=[];L.top.forEach(function(x){if(gs.indexOf(x.g)<0)gs.push(x.g);});var g=state.sxg153&&gs.indexOf(state.sxg153)>=0?state.sxg153:'',all=!!state.sxall153;
     var F=L.top.filter(function(x){return !g||x.g===g;}),V=all?F:F.slice(0,12),cred=[];
@@ -40,9 +41,9 @@ function sxHtml153(s,d){if(!d)return '';var out='',L=d.life,T=d.sst;
     out+='<div class="panel" id="sxSst153"><h2>'+sxT153('월별 평균 수온','Average sea temperature by month')+'</h2><p class="small" style="margin:0 0 8px">'+(LANG==='en'?'Surface '+lo+'–'+hi+'°C over the year':'수면 기준 연중 '+lo+'~'+hi+'°C')+(now!=null?' · '+(LANG==='en'?'this month ~'+now+'°C, '+sxSuit153(now):'이번 달 약 '+now+'°C, 권장 슈트 '+sxSuit153(now)):'')+'</p>'+
       sxBars153(T.months,function(v){return Math.round(v)+'°';},sxTcol153,sxT153('월별 평균 수온','Monthly sea temperature'))+
       '<p class="small" style="margin:8px 0 0">'+sxT153('자료: Open-Meteo 해양 모델 해수면 온도 ('+esc(T.from||'')+'~'+esc(T.to||'')+' 평균). 수온약층 아래나 용승이 있는 곳은 더 차가울 수 있습니다.','Data: Open-Meteo marine model sea-surface temperature ('+esc(T.from||'')+' to '+esc(T.to||'')+' average). Below a thermocline or in upwelling it can be colder.')+'</p></div>';}
-  var DV=d.dive_stay||[],ST=(d.stay||[]).filter(function(x){return !DV.some(function(y){return y.osm===x.osm;});}),WR=d.wrecks||[];
+  var DV=(d.dive_stay&&d.dive_stay.length)?d.dive_stay:sxNearRes153(s),ST=(d.stay||[]).filter(function(x){return !DV.some(function(y){return y.osm===x.osm;});}),WR=d.wrecks||[];
   if(DV.length||ST.length){out+='<div class="panel" id="sxStay153"><h2>'+sxT153('주변 다이빙 리조트 · 숙소','Dive resorts & places to stay nearby')+'</h2>'+
-    (DV.length?'<h3 style="font-size:15px;margin:4px 0 4px">'+sxT153('다이빙 리조트·다이브 숙소 (25km 안)','Dive resorts & dive lodges (within 25 km)')+'</h3><div class="list">'+DV.slice(0,10).map(sxPlace153).join('')+'</div>':'')+
+    (DV.length?'<h3 style="font-size:15px;margin:4px 0 4px">'+sxT153('다이빙 리조트 (25km 안)','Dive resorts (within 25 km)')+'</h3><div class="list">'+DV.slice(0,10).map(sxPlace153).join('')+'</div>':'')+
     (ST.length?'<h3 style="font-size:15px;margin:12px 0 4px">'+sxT153('포인트 3km 안 숙소','Lodging within 3 km')+'</h3><div class="list">'+ST.slice(0,8).map(sxPlace153).join('')+'</div>':'')+
     '<p class="small" style="margin:8px 0 0">© OpenStreetMap contributors · '+sxT153('가격·영업 여부·다이빙 프로그램은 숙소에 직접 확인하세요.','Check prices, opening and dive programmes with the property.')+'</p></div>';}
   if(WR.length){out+='<div class="panel" id="sxWreck153"><h2>'+sxT153('근처 난파선','Wrecks nearby')+'</h2><div class="list">'+WR.slice(0,8).map(function(x){return '<div class="item"><span class="tx"><b>'+esc(LANG==='en'&&x.en?x.en:x.name)+'</b><span class="small">'+(Math.round(x.km*10)/10)+'km'+(x.depth?' · '+sxT153('수심 ','depth ')+esc(x.depth)+(/m$/.test(x.depth)?'':'m'):'')+(x.sunk?' · '+sxT153('침몰 ','sank ')+esc(x.sunk):'')+'</span></span><span class="sxa"><a class="chip" href="https://www.openstreetmap.org/'+({n:'node',w:'way',r:'relation'}[x.osm[0]]||'node')+'/'+esc(x.osm.slice(1))+'" target="_blank" rel="noopener">'+sxT153('지도','Map')+'</a></span></div>';}).join('')+'</div><p class="small" style="margin:8px 0 0">© OpenStreetMap contributors · '+sxT153('지도에 표시된 난파선이에요. 다이빙 가능 여부와 허가는 현지 업체에 확인하세요.','Wrecks mapped on OpenStreetMap. Ask local operators whether they are dived and if permits apply.')+'</p></div>';}
