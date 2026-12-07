@@ -107,17 +107,20 @@ def sst(s):
     return None
 
 # ---- 3) 주변 숙소·난파선 (OpenStreetMap, 15곳씩 묶어 한 번에) ----
-EP = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
+EP = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
+RR = [0]
 def overpass(q):
-    data = urllib.parse.urlencode({'data': '[out:json][timeout:170];' + q}).encode()
-    for ep in EP:
-        d = get(ep, data=data, tries=1, timeout=190, sleep=3)
-        if d is not None: return d.get('elements', [])
+    data = urllib.parse.urlencode({'data': '[out:json][timeout:75];' + q}).encode()
+    for k in range(len(EP)):
+        ep = EP[(RR[0] + k) % len(EP)]
+        d = get(ep, data=data, tries=1, timeout=90, sleep=1.5)
+        if d is not None and 'elements' in d:
+            RR[0] = (RR[0] + k + 1) % len(EP); return d.get('elements', [])
     return None
 def pos(e): return (e.get('lat') or (e.get('center') or {}).get('lat'), e.get('lon') or (e.get('center') or {}).get('lon'))
 STAY = {'hotel': '호텔', 'resort': '리조트', 'guest_house': '게스트하우스', 'hostel': '호스텔', 'apartment': '레지던스', 'motel': '모텔', 'chalet': '펜션·샬레'}
 def places(batch):
-    q = '(' + ''.join('nwr(around:3000,%f,%f)["tourism"~"^(hotel|resort|guest_house|hostel|apartment|motel|chalet)$"]["name"];nwr(around:30000,%f,%f)["historic"="wreck"]["name"];nwr(around:40000,%f,%f)["tourism"~"^(hotel|resort|guest_house|hostel|apartment)$"]["name"~"div(e|ing|er)|scuba|다이빙|다이브|ダイビング|潜水|plong|tauch|buceo|selam",i];' % (s['lat'], s['lon'], s['lat'], s['lon'], s['lat'], s['lon']) for s in batch) + ');out center tags;'
+    q = '(' + ''.join('nwr(around:3000,%f,%f)["tourism"~"^(hotel|resort|guest_house|hostel|apartment|motel|chalet)$"]["name"];nwr(around:20000,%f,%f)["historic"="wreck"]["name"];nwr(around:25000,%f,%f)["tourism"~"^(hotel|resort|guest_house|hostel|apartment)$"]["name"~"div(e|ing|er)|scuba|다이빙|다이브|ダイビング|潜水|plong|tauch|buceo|selam",i];' % (s['lat'], s['lon'], s['lat'], s['lon'], s['lat'], s['lon']) for s in batch) + ');out center tags 600;'
     E = overpass(q)
     if E is None: return None
     res = {}
@@ -128,8 +131,8 @@ def places(batch):
             if la is None: continue
             t = e.get('tags', {}); d = km(s['lat'], s['lon'], la, lo)
             if t.get('historic') == 'wreck':
-                if d <= 30: wr.append({'name': t.get('name:ko') or t.get('name'), 'en': t.get('name:en') or '', 'lat': round(la, 5), 'lon': round(lo, 5), 'km': d, 'depth': t.get('wreck:depth') or t.get('depth') or t.get('seamark:wreck:depth') or '', 'sunk': t.get('wreck:date_sunk') or t.get('wreck:date') or '', 'osm': e['type'][0] + str(e['id'])})
-            elif t.get('tourism') in STAY and d <= 40 and re.search('div(e|ing|er)|scuba|다이빙|다이브|ダイビング|潜水|plong|tauch|buceo|selam', (t.get('name') or '') + ' ' + (t.get('name:en') or ''), re.I):
+                if d <= 20: wr.append({'name': t.get('name:ko') or t.get('name'), 'en': t.get('name:en') or '', 'lat': round(la, 5), 'lon': round(lo, 5), 'km': d, 'depth': t.get('wreck:depth') or t.get('depth') or t.get('seamark:wreck:depth') or '', 'sunk': t.get('wreck:date_sunk') or t.get('wreck:date') or '', 'osm': e['type'][0] + str(e['id'])})
+            elif t.get('tourism') in STAY and d <= 25 and re.search('div(e|ing|er)|scuba|다이빙|다이브|ダイビング|潜水|plong|tauch|buceo|selam', (t.get('name') or '') + ' ' + (t.get('name:en') or ''), re.I):
                 dv.append({'name': t.get('name:ko') or t.get('name'), 'en': t.get('name:en') or '', 'kind': t.get('tourism'), 'stars': t.get('stars') or '', 'web': t.get('website') or t.get('contact:website') or '', 'tel': t.get('phone') or t.get('contact:phone') or '', 'lat': round(la, 5), 'lon': round(lo, 5), 'km': d, 'osm': e['type'][0] + str(e['id'])})
                 if d <= 3: st.append(dict(dv[-1]))
             elif t.get('tourism') in STAY and d <= 3:
@@ -139,9 +142,10 @@ def places(batch):
     return res
 
 PL = {}; t_pl = time.time(); BUDGET = float(os.environ.get('PLACES_MIN') or 35) * 60
-for i in range(0, len(SP), 8):
+for i in range(0, len(SP)):
     if os.environ.get('SKIPOSM') or time.time() - t_pl > BUDGET: break
-    r = places(SP[i:i + 8]); print('places batch', i, 'ok' if r is not None else 'FAIL', flush=True)
+    if os.environ.get('RESUME') and load(SP[i]['id']).get('osm_at') == datetime.date.today().isoformat(): continue
+    r = places(SP[i:i + 1]); print('places', i, SP[i]['id'], 'ok' if r is not None else 'FAIL', flush=True)
     if r: PL.update(r)
 
 today = datetime.date.today().isoformat(); IDX = {}; BYT = {}
