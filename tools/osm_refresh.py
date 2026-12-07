@@ -24,13 +24,17 @@ Q = """[out:json][timeout:180];
   nwr["leisure"="sports_centre"]["sport"~"scuba_diving|free_diving|freediving"]({b});
 );
 out center tags;"""
+Q2 = """[out:json][timeout:170];
+nwr["tourism"~"^(hotel|resort|guest_house|hostel|apartment)$"]["name"~"div(e|ing|er)|scuba|다이빙|다이브|ダイビング|潜水|plong|tauch|buceo|selam",i]({b});
+out center tags;"""
+TILES2 = [(la, lo, la + 15, lo + 30) for la in range(-45, 60, 15) for lo in range(-180, 180, 30)]
 # 30x60 degree tiles keep each query small enough for public Overpass servers
 TILES = [(la, lo, la + 30, lo + 60) for la in range(-60, 75, 30) for lo in range(-180, 180, 60)]
 
 def kind(t):
     if t.get('scuba_diving:divespot') == 'yes' or t.get('leisure') == 'dive_site':
         return 1
-    if t.get('tourism') in ('hotel', 'resort', 'guest_house'):
+    if t.get('tourism') in ('hotel', 'resort', 'guest_house', 'hostel', 'apartment'):
         return 2
     return 0
 
@@ -42,8 +46,8 @@ def extra(t):
         return '프리다이빙'
     return None
 
-def fetch(b):
-    q = Q.replace('{b}', '%s,%s,%s,%s' % b)
+def fetch(b, QQ=None):
+    q = (QQ or Q).replace('{b}', '%s,%s,%s,%s' % b)
     data = urllib.parse.urlencode({'data': q}).encode()
     for ep in EP:
         for _ in range(2):
@@ -64,8 +68,8 @@ grid = {}
 for s in old:
     grid.setdefault((round(s[0], 1), round(s[1], 1)), []).append(s)
 added, failed = [], 0
-for b in TILES:
-    els = fetch(b)
+for b, QQ in [(b, None) for b in TILES] + [(b, Q2) for b in TILES2]:
+    els = fetch(b, QQ)
     if els is None:
         failed += 1
         continue
@@ -77,7 +81,7 @@ for b in TILES:
         if not n or lat is None or lon is None:
             continue
         item = [round(lat, 4), round(lon, 4), n[:80], kind(t)]
-        tag = extra(t)
+        tag = extra(t) or ('다이빙 리조트' if QQ else None)
         if tag:
             item.append(tag)
         key = (round(item[0], 1), round(item[1], 1))

@@ -1,0 +1,37 @@
+# 포인트별 자료(관찰 생물·월별 수온·주변 숙소·난파선)를 모아 assets/spotx 에 저장 (매달 4일 + 수동 실행)
+name: spot-enrich
+on:
+  schedule:
+    - cron: '29 5 4 * *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: '쉼표로 구분한 포인트 id만 (비우면 전체)'
+        default: ''
+permissions:
+  contents: write
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 위키데이터 다이빙 포인트 더하기
+        run: python tools/wikidata_sites.py assets/sites.json assets/wd_sites.json
+        continue-on-error: true
+      - run: python tools/spot_enrich.py
+        timeout-minutes: 110
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+      - name: 바뀐 자료 저장
+        if: always()
+        run: |
+          git add assets/spotx assets/sites.json assets/wd_sites.json || true
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "spot-enrich-bot"
+          git config user.email "spot-enrich-bot@users.noreply.github.com"
+          git commit -m "포인트별 자료 갱신 (iNaturalist·Open-Meteo·OSM)"
+          git pull --rebase && git push
