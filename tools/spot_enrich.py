@@ -158,6 +158,9 @@ for k, s in enumerate(SP):
         if L is not None:
             H = hist(s, L['radius_km'])
             if H: L['months'] = H
+            # 달마다 자주 기록된 생물(bym·bymx)은 따로 모은 자료라 새로 모을 때도 지우지 않음
+            for k2 in ('bym', 'bymx'):
+                if k2 in (old.get('life') or {}) and k2 not in L: L[k2] = old['life'][k2]
             new['life'] = L; new['life_at'] = today
         T = sst(s)
         if T is not None: new['sst'] = T; new['sst_at'] = today
