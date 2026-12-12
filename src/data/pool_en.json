@@ -1,0 +1,178 @@
+{
+"alpspool": {
+"addressRegion": "Daejeon",
+"streetAddress": "253 Daedunsan-ro, Jung-gu, Daejeon"
+},
+"arpiapool": {
+"addressRegion": "Gyeonggi-do",
+"streetAddress": "499 Poeun-daero, Suji-gu, Yongin-si, Gyeonggi-do (Areupia Sports Center)"
+},
+"bukhangpool": {
+"addressRegion": "Busan",
+"streetAddress": "72 Isunsin-daero, Jung-gu, Busan (Bukhang Marina Sports Center)"
+},
+"cbpool": {
+"addressRegion": "Chungcheongbuk-do",
+"streetAddress": "33 Gonghangno 59-beon-gil, Cheongwon-gu, Cheongju-si, Chungcheongbuk-do"
+},
+"changwonpool": {
+"addressRegion": "Gyeongsangnam-do",
+"streetAddress": "450 Woni-daero, Seongsan-gu, Changwon-si, Gyeongsangnam-do"
+},
+"cinebluepool": {
+"addressRegion": "Gyeonggi-do",
+"streetAddress": "120 Saeoriro 427-beon-gil, Tanhyeon-myeon, Paju-si, Gyeonggi-do"
+},
+"daebupool": {
+"addressRegion": "Gyeonggi-do",
+"streetAddress": "126 Yeongjeon-ro, Danwon-gu, Ansan-si, Gyeonggi-do (Daebudongbokjicheyuk Center)"
+},
+"deepstation": {
+"addressRegion": "Gyeonggi-do",
+"streetAddress": "523 Seongsan-ro, Pogok-eup, Cheoin-gu, Yongin-si, Gyeonggi-do"
+},
+"ditpool": {
+"addressRegion": "Busan",
+"streetAddress": "Yangjeong-dong, Busanjin-gu, Busan (Donguigwahakdae DIT Sports Center)"
+},
+"duryupool": {
+"addressRegion": "Daegu",
+"streetAddress": "223 Gongwonsunhwan-ro, Dalseo-gu, Daegu"
+},
+"fourplaza": {
+"addressRegion": "Gyeonggi-do",
+"streetAddress": "88 Eoryong 3-gil, Pocheon-si, Gyeonggi-do"
+},
+"gnnorthpool": {
+"addressRegion": "Gangwon-do",
+"streetAddress": "272 Yeonju-ro, Jumunjin-eup, Gangneung-si, Gangwon-do"
+},
+"gnpool": {
+"addressRegion": "Gangwon-do",
+"streetAddress": "76 Surigol-gil, Gangneung-si, Gangwon-do"
+},
+"gunsanpool": {
+"addressRegion": "Jeonbuk-do",
+"streetAddress": "45-64 Munyeodo 3-gil, Okdo-myeon, Gunsan-si, Jeonbuk-do"
+},
+"hwaseongpool": {
+"addressRegion": "Gyeonggi-do",
+"streetAddress": "100 Hagadeungan-gil, Bongdam-eup, Hwaseong-si, Gyeonggi-do"
+},
+"jamsilpool": {
+"addressRegion": "Seoul",
+"streetAddress": "25 Ollimpik-ro, Songpa-gu, Seoul (Sports Complex No. 2 Swimming Pool)"
+},
+"jbdivepool": {
+"addressRegion": "Jeonbuk-do",
+"streetAddress": "30 Mireuksajiro 4-gil, Geumma-myeon, Iksan-si, Jeonbuk-do"
+},
+"k26": {
+"addressRegion": "Gyeonggi-do",
+"streetAddress": "262-57 Gojae-gil, Cheongpyeong-myeon, Gapyeong-gun, Gyeonggi-do"
+},
+"merpool": {
+"addressRegion": "Gyeonggi-do",
+"streetAddress": "97 Aenigol-gil, Ilsandong-gu, Goyang-si, Gyeonggi-do"
+},
+"miryangpool": {
+"addressRegion": "Gyeongsangnam-do",
+"streetAddress": "6-2 Geumcheon 1-gil, Sanoe-myeon, Miryang-si, Gyeongsangnam-do"
+},
+"munhakpool": {
+"addressRegion": "Incheon",
+"streetAddress": "Munhak-dong, Michuhol-gu, Incheon (Munhakgyeonggijang)"
+},
+"munsupool": {
+"addressRegion": "Ulsan",
+"streetAddress": "44 Munsu-ro, Nam-gu, Ulsan"
+},
+"nambupool": {
+"addressRegion": "Gwangju",
+"streetAddress": "Gukjesuyeongjang, Nambudaehakgyo, Gwangsan-gu, Gwangju"
+},
+"newseoulpool": {
+"addressRegion": "Gyeonggi-do",
+"streetAddress": "15 Haallo 288-beon-gil, Gwangmyeong-si, Gyeonggi-do (Joilpeuraja B3F)"
+},
+"olden10": {
+"addressRegion": "Gyeongsangbuk-do",
+"streetAddress": "88, Mangyang-ri, Giseong-myeon, Uljin-gun, Gyeongsangbuk-do"
+},
+"olympicpool": {
+"addressRegion": "Seoul",
+"streetAddress": "424 Ollimpik-ro, Songpa-gu, Seoul (Olympic Park)"
+},
+"paradive": {
+"addressRegion": "Gyeonggi-do",
+"streetAddress": "1 Geobukseomjungang-ro, Siheung-si, Gyeonggi-do (Bldg 1, 3F)"
+},
+"pass9": {
+"addressRegion": "Gyeongsangbuk-do",
+"streetAddress": "25-19 Buksam-ro, Buksam-eup, Chilgok-gun, Gyeongsangbuk-do"
+},
+"pool6": {
+"addressRegion": "Busan",
+"streetAddress": "20 Guseojungangno 15-beon-gil, 5cheung, Geumjeong-gu, Busan"
+},
+"sajikpool": {
+"addressRegion": "Busan",
+"streetAddress": "29 Jonghabundongjang-ro, Dongnae-gu, Busan"
+},
+"seongnampool": {
+"addressRegion": "Gyeonggi-do",
+"streetAddress": "60 Jeil-ro, Jungwon-gu, Seongnam-si, Gyeonggi-do (Seongnamjonghap Sports Center B Dong B2F)"
+},
+"slepool": {
+"addressRegion": "Gyeonggi-do",
+"streetAddress": "63 Dongsan-ro, Danwon-gu, Ansan-si, Gyeonggi-do (B2F)"
+},
+"songdobpool": {
+"addressRegion": "Busan",
+"streetAddress": "50 Songdohaebyeon-ro, Seo-gu, Busan"
+},
+"songdosppool": {
+"addressRegion": "Incheon",
+"streetAddress": "40 Incheonsinhangdaero 892-beon-gil, Yeonsu-gu, Incheon"
+},
+"subpool": {
+"addressRegion": "Gyeonggi-do",
+"streetAddress": "459 Gyeongin-ro, Sosa-gu, Bucheon-si, Gyeonggi-do"
+},
+"sujakpool": {
+"addressRegion": "Gyeonggi-do",
+"streetAddress": "120-57 Dongheollo 235-beon-gil, Deogyang-gu, Goyang-si, Gyeonggi-do"
+},
+"suwonpool": {
+"addressRegion": "Gyeonggi-do",
+"streetAddress": "41 Changnyongdaero 210-beon-gil, Paldal-gu, Suwon-si, Gyeonggi-do (Suwon Sports Island)"
+},
+"temapool": {
+"addressRegion": "Gyeonggi-do",
+"streetAddress": "286 Cheonghak-ro, Osan-si, Gyeonggi-do"
+},
+"uljinpool": {
+"addressRegion": "Gyeongsangbuk-do",
+"streetAddress": "59 Osanhang-gil, Maehwa-myeon, Uljin-gun, Gyeongsangbuk-do"
+},
+"wavepark": {
+"addressRegion": "Gyeonggi-do",
+"streetAddress": "42 Geobukseomdulle-gil, Siheung-si, Gyeonggi-do"
+},
+"yangjupool": {
+"addressRegion": "Gyeonggi-do",
+"streetAddress": "177 Eunnam-ro, Eunhyeon-myeon, Yangju-si, Gyeonggi-do"
+},
+"yeomjupool": {
+"addressRegion": "Gwangju",
+"streetAddress": "278 Geumhwa-ro, Seo-gu, Gwangju"
+},
+"yeosupool": {
+"addressRegion": "Jeollanam-do",
+"streetAddress": "Nae, Yeosusegyebangnamhoejang, Yeosu-si, Jeollanam-do"
+},
+"yongmunpool": {
+"addressRegion": "Gyeonggi-do",
+"streetAddress": "55 Yongmuncheyukgongwon-gil, Yongmun-myeon, Yangpyeong-gun, Gyeonggi-do"
+}
+}

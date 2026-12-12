@@ -1,0 +1,21 @@
+{
+ "path": "guide/flying-after-diving",
+ "title": "다이빙 후 비행기, 몇 시간 뒤에 타야 할까",
+ "description": "무감압 다이빙 1회는 최소 12시간, 하루 여러 번이나 여러 날 다이빙은 최소 18시간, 감압 다이빙은 24시간 이상. DAN 권장 기준과 여행 일정 짜는 법을 정리했어요.",
+ "ads": true,
+ "faq": [
+  [
+   "다이빙 후 비행기는 몇 시간 뒤에 타야 하나요?",
+   "DAN 권장 최소 기준은 무감압 1회 12시간, 하루 여러 번·여러 날 다이빙 18시간, 감압 다이빙 24시간 이상이에요. 여유가 된다면 24시간 이상 쉬는 게 좋아요."
+  ],
+  [
+   "다이브 컴퓨터의 비행 금지 시간만 따르면 되나요?",
+   "컴퓨터 시간과 권장 기준 중 더 긴 쪽을 따르세요."
+  ],
+  [
+   "국내선도 똑같나요?",
+   "네. 비행 시간과 상관없이 기내 기압이 낮아지기 때문에 같은 기준을 따라요."
+  ]
+ ],
+ "body": "<div class=\"panel\"><h2>최소 대기 시간 (DAN 권장)</h2><div style=\"display:flex;flex-direction:column;gap:8px\"><div style=\"border:1px solid var(--line);border-radius:12px;padding:10px 12px\"><b>무감압 다이빙 하루 1회</b><div class=\"small\" style=\"margin-top:3px\"><span style=\"color:var(--sub)\">비행 전 최소 대기</span> · 12시간 이상</div></div><div style=\"border:1px solid var(--line);border-radius:12px;padding:10px 12px\"><b>하루 여러 번 또는 여러 날 연속 무감압 다이빙</b><div class=\"small\" style=\"margin-top:3px\"><span style=\"color:var(--sub)\">비행 전 최소 대기</span> · 18시간 이상</div></div><div style=\"border:1px solid var(--line);border-radius:12px;padding:10px 12px\"><b>감압 정지가 필요했던 다이빙</b><div class=\"small\" style=\"margin-top:3px\"><span style=\"color:var(--sub)\">비행 전 최소 대기</span> · 24시간 이상</div></div></div><p class=\"small\" style=\"margin:8px 0 0\">기내 기압 고도 2,000~8,000ft(약 610~2,440m) 비행기를 탈 때, 감압병 증상이 없는 다이버 기준이에요. 대기 시간이 길수록 위험은 더 줄어들어요. DAN은 일반적으로 24시간 이상 쉬기를 권해요.</p></div><div class=\"panel\"><h2>여행 일정 짜는 법</h2><ul style=\"line-height:1.8;margin:0;padding-left:20px\"><li><b>귀국 전날은 다이빙을 쉬는 날</b>로 잡는 게 가장 간단해요. 오전 비행기라면 이틀 전 오후 다이빙을 마지막으로 두세요.</li><li>다이브 컴퓨터에 비행 금지 시간(No-Fly)이 나오면, 컴퓨터 시간과 위 기준 중 <b>더 긴 쪽</b>을 따르세요.</li><li>제주처럼 짧은 국내선도 비행기는 비행기예요. 기준은 같아요.</li><li>나이트록스를 썼더라도 같은 기준을 따르는 것이 안전해요.</li></ul></div><div class=\"panel\"><h2>몸이 이상하면 비행보다 진료가 먼저</h2><p style=\"margin:0\">관절 통증, 저림, 심한 피로, 어지럼, 숨참 같은 증상이 있으면 비행기를 타지 말고 먼저 의사의 진료를 받으세요. 증상이 있는 채로 비행하면 더 나빠질 수 있어요.</p></div><div class=\"panel\"><h2>참고한 자료</h2><ul class=\"small\" style=\"line-height:1.8;margin:0;padding-left:20px\"><li><a href=\"https://dan.org/health-medicine/health-resource/health-safety-guidelines/guidelines-for-flying-after-diving/\" rel=\"noopener\">DAN: Guidelines for Flying After Diving</a></li><li><a href=\"https://world.dan.org/wp-content/uploads/2026/03/2026-Fast-Facts-Guide-AP.pdf\" rel=\"noopener\">DAN Fast Facts (2026)</a></li><li><a href=\"https://www.scubadiving.com/flying-after-diving-guidelines\" rel=\"noopener\">Scuba Diving · DAN: How long do divers have to wait?</a></li></ul></div><a class=\"btn btn-pri\" href=\"/#logimport\" style=\"align-self:flex-start\">내 다이빙 기록하기</a><div class=\"panel\"><h2>자주 묻는 것</h2><p><b>다이빙 후 비행기는 몇 시간 뒤에 타야 하나요?</b><br>DAN 권장 최소 기준은 무감압 1회 12시간, 하루 여러 번·여러 날 다이빙 18시간, 감압 다이빙 24시간 이상이에요. 여유가 된다면 24시간 이상 쉬는 게 좋아요.</p><p><b>다이브 컴퓨터의 비행 금지 시간만 따르면 되나요?</b><br>컴퓨터 시간과 권장 기준 중 더 긴 쪽을 따르세요.</p><p><b>국내선도 똑같나요?</b><br>네. 비행 시간과 상관없이 기내 기압이 낮아지기 때문에 같은 기준을 따라요.</p></div>"
+}

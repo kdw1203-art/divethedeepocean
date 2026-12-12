@@ -1,0 +1,17 @@
+{
+ "path": "guide/garmin-descent-export",
+ "title": "가민 디센트 다이브 기록 내보내기 (FIT)",
+ "description": "Garmin Connect에서 다이브 활동을 원본(FIT)으로 내려받아 로그북에 올리는 방법이에요.",
+ "ads": true,
+ "faq": [
+  [
+   "수심 그래프도 들어가나요?",
+   "네. FIT 파일의 수심·수온 기록과 시작 위치(GPS)를 읽어요."
+  ],
+  [
+   "여러 개를 한 번에 올릴 수 있나요?",
+   "여러 파일을 한꺼번에 고르면 돼요. 이미 올린 다이브는 자동으로 빠져요."
+  ]
+ ],
+ "body": "<div class=\"panel\"><h2>순서</h2><ol style=\"line-height:1.8;margin:0;padding-left:22px\"><li>컴퓨터 브라우저로 Garmin Connect에 로그인해요.</li><li>활동 목록에서 다이브 활동을 열어요.</li><li>오른쪽 위 톱니바퀴를 눌러 &quot;원본 내보내기&quot;를 골라요.</li><li>내려받은 zip 파일을 압축 풀지 말고 그대로 올리면 안의 FIT 파일을 읽어요.</li></ol></div><a class=\"btn btn-pri\" href=\"/#logimport\" style=\"align-self:flex-start\">파일 올리러 가기</a><div class=\"panel\"><h2>자주 묻는 것</h2><p><b>수심 그래프도 들어가나요?</b><br>네. FIT 파일의 수심·수온 기록과 시작 위치(GPS)를 읽어요.</p><p><b>여러 개를 한 번에 올릴 수 있나요?</b><br>여러 파일을 한꺼번에 고르면 돼요. 이미 올린 다이브는 자동으로 빠져요.</p></div>"
+}

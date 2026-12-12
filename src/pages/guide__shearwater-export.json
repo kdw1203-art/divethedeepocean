@@ -1,0 +1,13 @@
+{
+ "path": "guide/shearwater-export",
+ "title": "슈어워터 다이브 기록 내보내기 (Shearwater Cloud)",
+ "description": "Perdix·Teric·Peregrine·Tern 기록을 Shearwater Cloud에서 UDDF로 내보내 로그북에 올리는 방법이에요.",
+ "ads": true,
+ "faq": [
+  [
+   "탱크 압력도 들어가나요?",
+   "공기 연결(AI) 기록이면 탱크 압력을 읽어서 공기 소모량을 계산해요."
+  ]
+ ],
+ "body": "<div class=\"panel\"><h2>순서</h2><ol style=\"line-height:1.8;margin:0;padding-left:22px\"><li>휴대폰에 Shearwater Cloud 앱을 깔고 블루투스로 다이브를 받아요.</li><li>받은 다이브를 고른 뒤 공유(내보내기)를 눌러요.</li><li>UDDF 형식으로 저장해요. 여러 개를 골라도 돼요.</li><li>저장한 파일을 로그북 &quot;컴퓨터 기록 가져오기&quot;에 올려요.</li></ol></div><a class=\"btn btn-pri\" href=\"/#logimport\" style=\"align-self:flex-start\">파일 올리러 가기</a><div class=\"panel\"><h2>자주 묻는 것</h2><p><b>탱크 압력도 들어가나요?</b><br>공기 연결(AI) 기록이면 탱크 압력을 읽어서 공기 소모량을 계산해요.</p></div>"
+}

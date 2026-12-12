@@ -1,0 +1,8 @@
+{
+ "path": "guide/apple-watch-dive-export",
+ "title": "애플워치 다이빙 기록 내보내기 (건강 앱)",
+ "description": "Apple Watch Ultra·Oceanic+·수심 앱 기록을 아이폰 건강 앱에서 내보내 로그북에 올리는 방법이에요.",
+ "ads": true,
+ "faq": null,
+ "body": "<div class=\"panel\"><h2>순서</h2><ol style=\"line-height:1.8;margin:0;padding-left:22px\"><li>아이폰 건강 앱을 열고 오른쪽 위 프로필을 눌러요.</li><li>&quot;모든 건강 데이터 내보내기&quot;를 눌러요.</li><li>만들어진 zip 파일을 로그북에 올려요. 수심 기록과 수온만 읽고 다른 건강 정보는 저장하지 않아요.</li><li>파일이 크면 1~2분 걸릴 수 있어요.</li></ol></div><a class=\"btn btn-pri\" href=\"/#logimport\" style=\"align-self:flex-start\">파일 올리러 가기</a>"
+}

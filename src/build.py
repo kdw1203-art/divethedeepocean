@@ -4,8 +4,9 @@
 src/index.html(기본 화면·기본 코드)에 src/life_about.js, src/up*.js 모듈을 끼워 넣고
 CSS·JS를 나눠 assets/app.<버전>.css·js로 내보냅니다. 저장소 뿌리에서 실행하세요.
 
-  python3 src/build.py            빌드해서 저장소에 바로 씁니다
-  python3 src/build.py --check    아무것도 쓰지 않고, 지금 배포본과 같은지만 확인합니다
+  python3 src/build.py              빌드해서 저장소에 바로 씁니다 (정적 페이지·사이트맵까지)
+  python3 src/build.py --no-pages   앱만 빌드 (정적 페이지는 CSS 주소만 바꿈)
+  python3 src/build.py --check      아무것도 쓰지 않고, 지금 배포본과 같은지만 확인합니다
 
 순서
  1) 모듈 끼우기: /*UP-START*/ ~ /*UP-END*/ 자리에 life_about.js, up.js, up2.js … (up136a.js는 up136.js 앞)
@@ -14,6 +15,7 @@ CSS·JS를 나눠 assets/app.<버전>.css·js로 내보냅니다. 저장소 뿌�
  3) 버전 = sha1(CSS + 압축 전 JS) 앞 8자리
  4) terser 5.51.4 기본 압축으로 assets/app.<버전>.js, CSS는 그대로 assets/app.<버전>.css
  5) index.html 껍데기, sw.js, VERSION을 쓰고, 정적 페이지들의 CSS 주소를 새 버전으로 바꿈
+ 6) src/build_pages.py로 포인트·지역·도감·글 페이지와 사이트맵·RSS를 다시 만듦
 """
 import os, re, sys, json, glob, hashlib, subprocess, tempfile
 
@@ -144,6 +146,10 @@ def main():
                 wr(p, t.replace('/assets/app.%s.css' % old_v, '/assets/app.%s.css' % V))
                 n += 1
     print('버전', V, '(이전 %s)' % (old_v or '-'), '· 포인트', n_spots, '곳 · CSS 주소 바꾼 페이지', n)
+    if '--no-pages' not in sys.argv:
+        sys.path.insert(0, SRC)
+        import build_pages
+        build_pages.main()
     return 0
 
 

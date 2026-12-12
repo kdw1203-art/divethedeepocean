@@ -1,0 +1,8 @@
+{
+ "path": "guide/subsurface-uddf",
+ "title": "Subsurface로 다이브 컴퓨터 읽고 UDDF로 내보내기",
+ "description": "Mares·Cressi·Aqualung·Oceanic 등 다른 다이브 컴퓨터는 무료 프로그램 Subsurface로 읽어서 올릴 수 있어요.",
+ "ads": true,
+ "faq": null,
+ "body": "<div class=\"panel\"><h2>순서</h2><ol style=\"line-height:1.8;margin:0;padding-left:22px\"><li>PC에 무료 프로그램 Subsurface를 깔아요.</li><li>&quot;다이브 컴퓨터에서 가져오기&quot;로 기록을 읽어요.</li><li>파일 → 내보내기에서 UDDF로 저장하거나 .ssrf 파일을 그대로 써요.</li><li>저장한 파일을 로그북에 올려요.</li></ol></div><a class=\"btn btn-pri\" href=\"/#logimport\" style=\"align-self:flex-start\">파일 올리러 가기</a>"
+}
