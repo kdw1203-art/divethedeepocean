@@ -1,0 +1,8 @@
+{
+  "name": "dtdo-build",
+  "private": true,
+  "description": "Dive the deep ocean 빌드 도구 (앱 스크립트 압축)",
+  "dependencies": {
+    "terser": "5.51.4"
+  }
+}

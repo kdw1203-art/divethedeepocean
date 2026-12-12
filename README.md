@@ -4,7 +4,9 @@
 
 - 정적 웹앱(PWA)이라 빌드 과정 없이 Vercel이 그대로 배포해요.
 - 로그인 · 로그 · 피드 · 업체 등록 · 해양생물 도감은 Supabase(divethedeepocean 프로젝트)에 연결돼요.
-- `src/preview.html`은 서버 없이 한 파일로 돌아가는 미리보기 버전이에요. `src/build.py`가 이 파일을 쪼개 `index.html`과 `assets/`를 만들어요.
+- 원본은 `src/`에 있어요. `src/index.html`(화면 틀·CSS·기본 코드)과 `src/life_about.js`, `src/up*.js`(기능 모듈), `src/data/`(스티커·영어 문구 자료).
+- `python3 src/build.py`가 모듈을 끼워 넣고 압축해서 `index.html`, `assets/app.<버전>.css·js`, `sw.js`를 만들어요. `--check`를 붙이면 아무것도 쓰지 않고 지금 배포본과 같은지만 확인해요.
+- `src/`는 배포에서 빠져요(`.vercelignore`).
 
 ## 데이터 출처
 - 다이빙 센터 · 포인트 · 리조트: © OpenStreetMap contributors (ODbL)
